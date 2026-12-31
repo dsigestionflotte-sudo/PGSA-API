@@ -1,0 +1,4085 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des Flottes - Poste Guinéenne</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-color: #3498db;
+      --secondary-color: #2ecc71;
+      --danger-color: #e74c3c;
+      --warning-color: #f39c12;
+      --dark-color: #2c3e50;
+      --light-color: #ecf0f1;
+      --text-color: #333;
+      --text-light: #7f8c8d;
+      --border-color: #ddd;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --transition: all 0.3s ease;
+    }
+
+    [data-theme="dark"] {
+      --primary-color: #2980b9;
+      --secondary-color: #27ae60;
+      --dark-color: #ecf0f1;
+      --light-color: #2c3e50;
+      --text-color: #ecf0f1;
+      --text-light: #bdc3c7;
+      --border-color: #34495e;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--text-color);
+      background-color: #f5f7fa;
+      transition: var(--transition);
+    }
+
+    [data-theme="dark"] body {
+      background-color: #1a1a1a;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Styles pour l'écran de connexion */
+    .login-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .login-box {
+      background: white;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    [data-theme="dark"] .login-box {
+      background: #2c3e50;
+      color: white;
+    }
+
+    .login-box h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #333;
+    }
+
+    [data-theme="dark"] .login-box h2 {
+      color: white;
+    }
+
+    .login-logo {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .login-logo img {
+      max-width: 100%;
+      height: auto;
+      max-height: 120px;
+      margin-bottom: 10px;
+    }
+
+    .login-form .form-group {
+      margin-bottom: 20px;
+    }
+
+    .login-form label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    .login-form input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+
+    .login-form input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .login-form button {
+      width: 100%;
+      padding: 12px;
+      background: #667eea;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .login-form button:hover {
+      background: #5a67d8;
+    }
+
+    .login-error {
+      color: #e74c3c;
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .login-info {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #666;
+    }
+
+    [data-theme="dark"] .login-info {
+      color: #bdc3c7;
+    }
+
+    .main-app {
+      display: none;
+    }
+
+    .main-app.visible {
+      display: block;
+    }
+
+    .logout-btn {
+      background-color: var(--danger-color) !important;
+    }
+
+    .logout-btn:hover {
+      background-color: #c0392b !important;
+    }
+
+    .change-password-btn {
+      background-color: var(--warning-color) !important;
+      color: white !important;
+    }
+
+    .change-password-btn:hover {
+      background-color: #e67e22 !important;
+    }
+
+    .app-header {
+      background-color: var(--dark-color);
+      color: white;
+      padding: 1rem 0;
+      box-shadow: var(--shadow);
+      margin-bottom: 2rem;
+    }
+
+    .app-header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+  
+    .header-logo-container {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    
+    .header-logo-container img {
+      height: 60px;
+      width: auto;
+      background-color: white;
+      padding: 5px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .app-header h1 {
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      color: white;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(255,255,255,0.1);
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+
+    .user-info i {
+      font-size: 16px;
+    }
+
+    .user-info span {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 5px;
+      margin-right: 15px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      padding: 8px 15px;
+      background: none;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: var(--transition);
+      color: white;
+    }
+
+    .nav-tab.active {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .nav-tab:not(.active):hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: var(--transition);
+    }
+
+    [data-theme="dark"] .card {
+      background-color: #252525;
+    }
+
+    .card-header {
+      padding: 1rem;
+      background-color: var(--primary-color);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-header h2 {
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-body {
+      padding: 1rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+      color: var(--text-color);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      font-size: 1rem;
+      transition: var(--transition);
+      background-color: var(--light-color);
+      color: var(--text-color);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+    }
+
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .search-box {
+      position: relative;
+      width: 200px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 8px 30px 8px 10px;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+    }
+
+    .search-box i {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background-color: var(--primary-color);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: #2980b9;
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary-color);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background-color: #27ae60;
+    }
+
+    .btn-warning {
+      background-color: var(--warning-color);
+      color: white;
+    }
+
+    .btn-warning:hover {
+      background-color: #e67e22;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-color);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(0, 0, 0, 0.05);
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 0.8rem;
+    }
+
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    th {
+      background-color: var(--primary-color);
+      color: white;
+      font-weight: 500;
+    }
+
+    tr:hover {
+      background-color: rgba(0, 0, 0, 0.02);
+    }
+
+    [data-theme="dark"] tr:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .table-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      font-size: 0.9rem;
+    }
+
+    .pagination {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pagination button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--primary-color);
+      font-size: 1rem;
+    }
+
+    .pagination button:disabled {
+      color: var(--text-light);
+      cursor: not-allowed;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 10px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: var(--primary-color);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 20px;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -30px;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: var(--primary-color);
+    }
+
+    .timeline-date {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-bottom: 5px;
+    }
+
+    .timeline-content {
+      background-color: var(--light-color);
+      padding: 10px 15px;
+      border-radius: 4px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background-color: white;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    [data-theme="dark"] .modal-content {
+      background-color: #252525;
+    }
+
+    .modal-header {
+      padding: 15px 20px;
+      background-color: var(--primary-color);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-body {
+      padding: 20px;
+    }
+
+    .modal-footer {
+      padding: 15px 20px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .close-modal {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: white;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--dark-color);
+      color: white;
+      padding: 15px 20px;
+      border-radius: 4px;
+      box-shadow: var(--shadow);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: var(--transition);
+      z-index: 1100;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast.success {
+      background-color: var(--secondary-color);
+    }
+
+    .toast.error {
+      background-color: var(--danger-color);
+    }
+
+    .toast.warning {
+      background-color: var(--warning-color);
+    }
+
+    .bike-status {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .bike-status.en-service {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .bike-status.en-panne {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+
+    .bike-status.en-maintenance {
+      background-color: #fff3cd;
+      color: #856404;
+    }
+
+    [data-theme="dark"] .bike-status.en-service {
+      background-color: #155724;
+      color: #d4edda;
+    }
+
+    [data-theme="dark"] .bike-status.en-panne {
+      background-color: #721c24;
+      color: #f8d7da;
+    }
+
+    [data-theme="dark"] .bike-status.en-maintenance {
+      background-color: #856404;
+      color: #fff3cd;
+    }
+
+    .detail-item {
+      margin-bottom: 15px;
+    }
+
+    .detail-label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 5px;
+      color: var(--primary-color);
+    }
+
+    .detail-value {
+      display: block;
+    }
+
+    .full-width {
+      width: 100%;
+    }
+
+    .maintenance-title {
+      margin: 20px 0 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .maintenance-item {
+      padding: 10px;
+      margin-bottom: 10px;
+      background-color: var(--light-color);
+      border-radius: 4px;
+    }
+
+    .maintenance-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .maintenance-type {
+      font-weight: 600;
+    }
+
+    .maintenance-date {
+      color: var(--text-light);
+      font-size: 0.9rem;
+    }
+
+    .maintenance-cost {
+      font-weight: 500;
+      margin-bottom: 5px;
+    }
+
+    .maintenance-description {
+      font-size: 0.9rem;
+    }
+
+    .localisation-status {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .localisation-status.fixe {
+      background-color: #e3f2fd;
+      color: #1565c0;
+    }
+
+    .localisation-status.mobile {
+      background-color: #e8f5e8;
+      color: #2e7d32;
+    }
+
+    .localisation-status.autre-site {
+      background-color: #fff3e0;
+      color: #ef6c00;
+    }
+
+    .localisation-status.garage {
+      background-color: #e1f5fe;
+      color: #0288d1;
+    }
+
+    .localisation-status.en_circulation {
+      background-color: #e8f5e8;
+      color: #2e7d32;
+    }
+
+    .localisation-status.au_bureau {
+      background-color: #fff8e1;
+      color: #f57c00;
+    }
+
+    [data-theme="dark"] .localisation-status.fixe {
+      background-color: #0d47a1;
+      color: #e3f2fd;
+    }
+
+    [data-theme="dark"] .localisation-status.mobile {
+      background-color: #1b5e20;
+      color: #e8f5e8;
+    }
+
+    [data-theme="dark"] .localisation-status.autre-site {
+      background-color: #e65100;
+      color: #fff3e0;
+    }
+
+    [data-theme="dark"] .localisation-status.garage {
+      background-color: #01579b;
+      color: #e1f5fe;
+    }
+
+    [data-theme="dark"] .localisation-status.en_circulation {
+      background-color: #1b5e20;
+      color: #e8f5e8;
+    }
+
+    [data-theme="dark"] .localisation-status.au_bureau {
+      background-color: #bf360c;
+      color: #fff8e1;
+    }
+
+    .password-strength {
+      margin-top: 5px;
+      height: 5px;
+      background-color: #ddd;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .password-strength-bar {
+      height: 100%;
+      width: 0;
+      transition: width 0.3s, background-color 0.3s;
+    }
+
+    .password-strength-bar.weak {
+      width: 33.33%;
+      background-color: #e74c3c;
+    }
+
+    .password-strength-bar.medium {
+      width: 66.66%;
+      background-color: #f39c12;
+    }
+
+    .password-strength-bar.strong {
+      width: 100%;
+      background-color: #2ecc71;
+    }
+
+    .password-requirements {
+      font-size: 12px;
+      color: var(--text-light);
+      margin-top: 5px;
+    }
+
+    .mb-3 { margin-bottom: 1rem; }
+    .mt-3 { margin-top: 1rem; }
+    .text-center { text-align: center; }
+    .d-flex { display: flex; }
+    .align-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+
+    @media (max-width: 768px) {
+      .app-header .container {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+      }
+      
+      .header-logo-container {
+        flex-direction: column;
+        text-align: center;
+        justify-content: center;
+      }
+      
+      .header-logo-container img {
+        margin-bottom: 10px;
+      }
+      
+      .header-actions {
+        width: 100%;
+        justify-content: center;
+      }
+      
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .table-footer {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .modal-content {
+        width: 95%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+      
+      .form-actions {
+        flex-direction: column;
+      }
+      
+      .btn {
+        width: 100%;
+      }
+      
+      .nav-tabs {
+        margin-right: 0;
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Écran de connexion avec logo -->
+  <div id="login-container" class="login-container">
+    <div class="login-box">
+      <div class="login-logo">
+        <img src="https://raw.githubusercontent.com/Gestion-Flotte/FLOTTE-PGSA/076b2f3e4efe2a0f42e52718219afd5d0cb8e969/logo.png" 
+             alt="Logo La Poste Guinéenne">
+      </div>
+      <h2><i class="fas fa-lock"></i> Connexion</h2>
+      <form id="login-form" class="login-form">
+        <div class="form-group">
+          <label for="username">Nom d'utilisateur</label>
+          <input type="text" id="username" placeholder="Entrez votre nom d'utilisateur" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Mot de passe</label>
+          <input type="password" id="password" placeholder="Entrez votre mot de passe" required>
+        </div>
+        <button type="submit">Se connecter</button>
+        <div id="login-error" class="login-error"></div>
+      </form>
+      <div class="login-info">
+        <i class="fas fa-info-circle"></i> Utilisateurs par défaut : admin / admin123
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de changement de mot de passe -->
+  <div id="change-password-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3><i class="fas fa-key"></i> Changer le mot de passe</h3>
+        <button class="close-modal" id="close-password-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="change-password-form">
+          <div class="form-group">
+            <label for="current-password">Mot de passe actuel</label>
+            <input type="password" id="current-password" required>
+          </div>
+          <div class="form-group">
+            <label for="new-password">Nouveau mot de passe</label>
+            <input type="password" id="new-password" required>
+            <div class="password-strength">
+              <div id="password-strength-bar" class="password-strength-bar"></div>
+            </div>
+            <div class="password-requirements" id="password-requirements">
+              Le mot de passe doit contenir au moins 8 caractères
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="confirm-password">Confirmer le nouveau mot de passe</label>
+            <input type="password" id="confirm-password" required>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="cancel-password-change">Annuler</button>
+        <button class="btn btn-primary" id="save-password-change">Changer le mot de passe</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application principale (cachée par défaut) -->
+  <div id="main-app" class="main-app">
+    <header class="app-header">
+      <div class="container">
+        <div class="header-logo-container">
+          <img src="https://raw.githubusercontent.com/Gestion-Flotte/FLOTTE-PGSA/076b2f3e4efe2a0f42e52718219afd5d0cb8e969/logo.png" 
+               alt="Logo La Poste Guinéenne">
+          <h1><i class="fas fa-truck-moving"></i> Gestion des Flottes</h1>
+        </div>
+        <div class="header-actions">
+          <div class="user-info">
+            <i class="fas fa-user-circle"></i>
+            <span id="current-user">Admin</span>
+          </div>
+          <div class="nav-tabs">
+            <button class="nav-tab active" data-tab="vehicles"><i class="fas fa-car"></i> Véhicules</button>
+            <button class="nav-tab" data-tab="bikes"><i class="fas fa-bicycle"></i> Motos</button>
+            <button class="nav-tab" data-tab="generators"><i class="fas fa-bolt"></i> Groupes Électrogènes</button>
+          </div>
+          <button id="export-excel" class="btn btn-primary"><i class="fas fa-file-excel"></i> Exporter Excel</button>
+          <button id="import-excel" class="btn btn-secondary"><i class="fas fa-file-import"></i> Importer</button>
+          <button id="change-password" class="btn btn-warning change-password-btn"><i class="fas fa-key"></i> Changer MDP</button>
+          <button id="logout-btn" class="btn btn-danger logout-btn"><i class="fas fa-sign-out-alt"></i> Déconnexion</button>
+          <button id="toggle-theme" class="btn btn-secondary"><i class="fas fa-moon"></i></button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <div id="vehicles-tab" class="tab-content active">
+        <div class="grid-layout">
+          <section id="form-section" class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-car"></i> Ajouter/Modifier un Véhicule</h2>
+              <button id="clear-form" class="btn btn-sm btn-outline">Nouveau</button>
+            </div>
+            <div class="card-body">
+              <form id="vehicule-form" class="form-grid">
+                <div class="form-group">
+                  <label for="immatriculation">Immatriculation</label>
+                  <input type="text" id="immatriculation" placeholder="Ex: ABC1234" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="marque">Marque/Modèle</label>
+                  <input type="text" id="marque" placeholder="Ex: Toyota Hilux" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="type">Type</label>
+                  <select id="type" required>
+                    <option value="">Sélectionner...</option>
+                    <option value="voiture">Voiture</option>
+                    <option value="camion">Camion</option>
+                    <option value="bus">Bus</option>
+                    <option value="pick-up">Pick-up</option>
+                    <option value="van">Van</option>
+                    <option value="fourgonette">Fourgonette</option>
+                    <option value="autre">Autre</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="date_circulation">Date de mise en circulation</label>
+                  <input type="text" id="date_circulation" placeholder="JJ MM AAAA" required />
+                  <small style="color: var(--text-light); font-size: 0.8rem;">Format: Jour Mois Année (ex: 15 03 2020)</small>
+                </div>
+                
+                <div class="form-group">
+                  <label for="statut">Statut</label>
+                  <select id="statut" required>
+                    <option value="en service">En service</option>
+                    <option value="en panne">En panne</option>
+                    <option value="en maintenance">En maintenance</option>
+                    <option value="hors service">Hors service</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="localisation">Localisation</label>
+                  <select id="localisation" required>
+                    <option value="en_circulation">En circulation</option>
+                    <option value="garage">Garage</option>
+                    <option value="au_bureau">Au Bureau</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="chauffeur">Chauffeur</label>
+                  <input type="text" id="chauffeur" placeholder="Nom et prénom du facteur" />
+                </div>
+                
+                <div class="form-group full-width">
+                  <label for="observations">Observations</label>
+                  <textarea id="observations" placeholder="Notes sur l'état du véhicule"></textarea>
+                </div>
+                
+                <div class="form-group">
+                  <label for="departement">Département Utilisateur</label>
+                  <select id="departement" required>
+                    <option value="">Sélectionner...</option>
+                    <option value="DG">Direction Générale (DG)</option>
+                    <option value="DGA">Direction Générale Adjointe (DGA)</option>
+                    <option value="DSI">Département des Systèmes d'Information (DSI)</option>
+                    <option value="DSP">Direction des Services Postaux (DSP)</option>
+                    <option value="DRH">Direction des Ressources Humaines (DRH)</option>
+                    <option value="DPLMG">Direction du Patrimoine de la Logistique et Moyens Généraux (DPLMG)</option>
+                    <option value="DSPS">Direction des Prospectives et Strategie des Projets(DPSP))</option>
+                    <option value="DACQ">Direction d'Audit et Control Qualité (DACQ)</option>
+                    <option value="DSJ">Direction des Services Juridiques (DSJ)</option>
+                    <option value="DAF">Direction des Affaires Financières (DAF)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="destination">Destination</label>
+                  <input type="text" id="destination" placeholder="Lieu de destination" />
+                </div>
+
+                <div class="form-group">
+                  <label for="motif_deplacement">Motif du Déplacement</label>
+                  <input type="text" id="motif_deplacement" placeholder="Raison du déplacement" />
+                </div>
+
+                <div class="form-group">
+                  <label for="km_avant">Kilométrage Départ</label>
+                  <input type="number" id="km_avant" placeholder="Kilométrage au départ" />
+                </div>
+
+                <div class="form-group">
+                  <label for="km_apres">Kilométrage Arrivée</label>
+                  <input type="number" id="km_apres" placeholder="Kilométrage à l'arrivée" />
+                </div>
+
+                <div class="form-group">
+                  <label for="km_parcouru">kilometrage parcouru</label>
+                  <input type="number" id="km_parcouru" placeholder="Calcul automatique" readonly />
+                </div>
+                
+                <div class="form-actions full-width">
+                  <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Enregistrer</button>
+                  <button type="button" id="cancel-edit" class="btn btn-outline">Annuler</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section id="carburant-section" class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-gas-pump"></i> Ravitaillement en carburant</h2>
+            </div>
+            <div class="card-body">
+              <form id="carburant-form" class="form-grid">
+                <div class="form-group">
+                  <label for="carburant_vehicule">Véhicule</label>
+                  <select id="carburant_vehicule" required>
+                    <option value="">Sélectionner un véhicule...</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="carburant_date">Date</label>
+                  <input type="text" id="carburant_date" placeholder="JJ MM AAAA" required />
+                  <small style="color: var(--text-light); font-size: 0.8rem;">Format: Jour Mois Année</small>
+                </div>
+                
+                <div class="form-group">
+                  <label for="carburant_km_depart">Kilométrage Départ</label>
+                  <input type="number" id="carburant_km_depart" placeholder="Km au départ" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="carburant_km_arrivee">Kilométrage Arrivée Station</label>
+                  <input type="number" id="carburant_km_arrivee" placeholder="Km à l'arrivée station" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="carburant_km_parcouru">Kilométrage Parcouru (calculé)</label>
+                  <input type="number" id="carburant_km_parcouru" placeholder="Calcul automatique" readonly />
+                </div>
+                
+                <div class="form-group">
+                  <label for="carburant_litres">Quantité Ravitaillée (L)</label>
+                  <input type="number" step="0.1" id="carburant_litres" placeholder="Ex: 45.5" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="carburant_consommation_100km">Consommation sur 100 Km</label>
+                  <input type="number" step="0.1" id="carburant_consommation_100km" placeholder="Saisir la consommation" />
+                </div>
+                
+                <div class="form-group">
+                  <label for="carburant_prix_unitaire">Prix Unitaire (GNF)</label>
+                  <input type="number" step="0.01" id="carburant_prix_unitaire" placeholder="Ex: 1250" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="carburant_type">Type de carburant</label>
+                  <select id="carburant_type" required>
+                    <option value="gasoil">Gasoil</option>
+                    <option value="essence">Essence</option>
+                    <option value="gnc">GNC</option>
+                    <option value="autre">Autre</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="carburant_cout">Coût Total (calculé)</label>
+                  <input type="number" step="0.01" id="carburant_cout" placeholder="Calcul automatique" readonly />
+                </div>
+                
+                <div class="form-group full-width">
+                  <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Ajouter Ravitaillement</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section id="vehicle-maintenance-section" class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-tools"></i> Maintenance des Véhicules</h2>
+            </div>
+            <div class="card-body">
+              <form id="vehicle-maintenance-form" class="form-grid">
+                <div class="form-group">
+                  <label for="vehicle_maintenance_vehicule">Véhicule</label>
+                  <select id="vehicle_maintenance_vehicule" required>
+                    <option value="">Sélectionner un véhicule...</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="vehicle_maintenance_date">Date</label>
+                  <input type="text" id="vehicle_maintenance_date" placeholder="JJ MM AAAA" required />
+                  <small style="color: var(--text-light); font-size: 0.8rem;">Format: Jour Mois Année</small>
+                </div>
+                
+                <div class="form-group">
+                  <label for="vehicle_maintenance_type">Type de maintenance</label>
+                  <select id="vehicle_maintenance_type" required>
+                    <option value="entretien_kilometrique">Entretien kilométrique</option>
+                    <option value="freins">Freins</option>
+                    <option value="pneus">Pneus</option>
+                    <option value="climatisation">Climatisation</option>
+                    <option value="electrique">Problème électrique</option>
+                    <option value="moteur">Problème de moteur</option>
+                    <option value="carrosserie">Problème de carrosserie</option>
+                    <option value="suspension">Problème de suspension</option>
+                    <option value="autre">Autre</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="vehicle_maintenance_cout">Coût (GNF)</label>
+                  <input type="number" step="0.01" id="vehicle_maintenance_cout" placeholder="Ex: 325000" required />
+                </div>
+                
+                <div class="form-group full-width">
+                  <label for="vehicle_maintenance_description">Description</label>
+                  <textarea id="vehicle_maintenance_description" placeholder="Détails de la maintenance, pièces remplacées..."></textarea>
+                </div>
+                
+                <div class="form-group full-width">
+                  <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Ajouter Maintenance</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section id="vehicules-list" class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-list"></i> Liste des Véhicules</h2>
+              <div class="search-box">
+                <input type="text" id="search-vehicule" placeholder="Rechercher véhicule...">
+                <i class="fas fa-search"></i>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table id="vehicules-table">
+                  <thead>
+                    <tr>
+                      <th>Immat.</th>
+                      <th>Marque/Modèle</th>
+                      <th>Type</th>
+                      <th>Statut</th>
+                      <th>Localisation</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="liste-vehicules">
+                    
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-footer">
+                <div class="table-info" id="vehicule-count">0 véhicules</div>
+                <div class="pagination">
+                  <button id="prev-page" disabled><i class="fas fa-chevron-left"></i></button>
+                  <span id="page-info">Page 1</span>
+                  <button id="next-page" disabled><i class="fas fa-chevron-right"></i></button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="historique-section" class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-history"></i> Historique des Actions</h2>
+              <div class="filter-actions">
+                <select id="filter-type">
+                  <option value="all">Tous les types</option>
+                  <option value="vehicle">Véhicules</option>
+                  <option value="fuel">Carburant</option>
+                  <option value="maintenance">Maintenance</option>
+                </select>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="timeline" id="historique">
+                
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div id="bikes-tab" class="tab-content">
+        <div class="grid-layout">
+          <section id="bike-form-section" class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-bicycle"></i> Ajouter/Modifier une Moto</h2>
+              <button id="clear-bike-form" class="btn btn-sm btn-outline">Nouveau</button>
+            </div>
+            <div class="card-body">
+              <form id="bike-form" class="form-grid">
+                <div class="form-group">
+                  <label for="bike_immatriculation">Immatriculation</label>
+                  <input type="text" id="bike_immatriculation" placeholder="Ex: MOTO1234" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="bike_marque">Marque/Modèle</label>
+                  <input type="text" id="bike_marque" placeholder="Ex: Yamaha XTZ" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="bike_type">Type</label>
+                  <select id="bike_type" required>
+                    <option value="">Sélectionner...</option>
+                    <option value="moto_cross">Moto Cross</option>
+                    <option value="moto_routiere">Moto Routière</option>
+                    <option value="scooter">Scooter</option>
+                    <option value="tricycle">Tricycle</option>
+                    <option value="autre">Autre</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="bike_date_circulation">Date de mise en circulation</label>
+                  <input type="text" id="bike_date_circulation" placeholder="JJ MM AAAA" required />
+                  <small style="color: var(--text-light); font-size: 0.8rem;">Format: Jour Mois Année (ex: 15 03 2020)</small>
+                </div>
+                
+                <div class="form-group">
+                  <label for="bike_statut">Statut</label>
+                  <select id="bike_statut" required>
+                    <option value="en service">En service</option>
+                    <option value="en panne">En panne</option>
+                    <option value="en maintenance">En maintenance</option>
+                    <option value="hors service">Hors service</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="bike_localisation">Localisation</label>
+                  <select id="bike_localisation" required>
+                    <option value="en_circulation">En Circulation</option>
+                    <option value="garage">Garage</option>
+                    <option value="au_bureau">Au Bureau</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="bike_chauffeur">Facteur assigné</label>
+                  <input type="text" id="bike_chauffeur" placeholder="Nom et prénom du facteur" />
+                </div>
+                
+                <div class="form-group full-width">
+                  <label for="bike_observations">Observations</label>
+                  <textarea id="bike_observations" placeholder="Notes sur l'état de la moto"></textarea>
+                </div>
+                
+                <div class="form-actions full-width">
+                  <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Enregistrer</button>
+                  <button type="button" id="cancel-bike-edit" class="btn btn-outline">Annuler</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section id="bike-carburant-section" class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-gas-pump"></i> Ravitaillement en carburant (Motos)</h2>
+            </div>
+            <div class="card-body">
+              <form id="bike-carburant-form" class="form-grid">
+                <div class="form-group">
+                  <label for="bike_carburant_moto">Moto</label>
+                  <select id="bike_carburant_moto" required>
+                    <option value="">Sélectionner une moto...</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="bike_carburant_date">Date</label>
+                  <input type="text" id="bike_carburant_date" placeholder="JJ MM AAAA" required />
+                  <small style="color: var(--text-light); font-size: 0.8rem;">Format: Jour Mois Année</small>
+                </div>
+                
+                <div class="form-group">
+                  <label for="bike_carburant_km_depart">Kilométrage Départ</label>
+                  <input type="number" id="bike_carburant_km_depart" placeholder="Km au départ" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="bike_carburant_km_arrivee">Kilométrage Arrivée Station</label>
+                  <input type="number" id="bike_carburant_km_arrivee" placeholder="Km à l'arrivée station" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="bike_carburant_km_parcouru">Kilométrage Parcouru (calculé)</label>
+                  <input type="number" id="bike_carburant_km_parcouru" placeholder="Calcul automatique" readonly />
+                </div>
+                
+                <div class="form-group">
+                  <label for="bike_carburant_litres">Quantité Ravitaillée (L)</label>
+                  <input type="number" step="0.1" id="bike_carburant_litres" placeholder="Ex: 10.5" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="bike_carburant_consommation_100km">Consommation sur 100 Km</label>
+                  <input type="number" step="0.1" id="bike_carburant_consommation_100km" placeholder="Saisir la consommation" />
+                </div>
+                
+                <div class="form-group">
+                  <label for="bike_carburant_prix_unitaire">Prix Unitaire (GNF)</label>
+                  <input type="number" step="0.01" id="bike_carburant_prix_unitaire" placeholder="Ex: 1250" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="bike_carburant_type">Type de carburant</label>
+                  <select id="bike_carburant_type" required>
+                    <option value="essence">Essence</option>
+                    <option value="gasoil">Gasoil</option>
+                    <option value="autre">Autre</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="bike_carburant_cout">Coût Total (calculé)</label>
+                  <input type="number" step="0.01" id="bike_carburant_cout" placeholder="Calcul automatique" readonly />
+                </div>
+                
+                <div class="form-group full-width">
+                  <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Ajouter Ravitaillement</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section id="bike-maintenance-section" class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-tools"></i> Maintenance des Motos</h2>
+            </div>
+            <div class="card-body">
+              <form id="bike-maintenance-form" class="form-grid">
+                <div class="form-group">
+                  <label for="maintenance_bike">Moto</label>
+                  <select id="maintenance_bike" required>
+                    <option value="">Sélectionner une moto...</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="maintenance_date">Date</label>
+                  <input type="text" id="maintenance_date" placeholder="JJ MM AAAA" required />
+                  <small style="color: var(--text-light); font-size: 0.8rem;">Format: Jour Mois Année</small>
+                </div>
+                
+                <div class="form-group">
+                  <label for="maintenance_type">Type de maintenance</label>
+                  <select id="maintenance_type" required>
+                    <option value="entretien_kilometrique">Entretien kilométrique</option>
+                    <option value="freins">Freins</option>
+                    <option value="pneus">Pneus</option>
+                    <option value="electrique">Problème électrique</option>
+                    <option value="moteur">Problème de moteur</option>
+                    <option value="carrosserie">Problème de carrosserie</option>
+                    <option value="suspension">Problème de suspension</option>
+                    <option value="autre">Autre</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="maintenance_cout">Coût (GNF)</label>
+                  <input type="number" step="0.01" id="maintenance_cout" placeholder="Ex: 125000" required />
+                </div>
+                
+                <div class="form-group full-width">
+                  <label for="maintenance_description">Description</label>
+                  <textarea id="maintenance_description" placeholder="Détails de la maintenance"></textarea>
+                </div>
+                
+                <div class="form-group full-width">
+                  <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Ajouter Maintenance</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section id="bikes-list" class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-list"></i> Liste des Motos</h2>
+              <div class="search-box">
+                <input type="text" id="search-bike" placeholder="Rechercher moto...">
+                <i class="fas fa-search"></i>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table id="bikes-table">
+                  <thead>
+                    <tr>
+                      <th>Immat.</th>
+                      <th>Marque/Modèle</th>
+                      <th>Type</th>
+                      <th>Statut</th>
+                      <th>Localisation</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="liste-bikes">
+                  
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-footer">
+                <div class="table-info" id="bike-count">0 motos</div>
+                <div class="pagination">
+                  <button id="prev-bike-page" disabled><i class="fas fa-chevron-left"></i></button>
+                  <span id="bike-page-info">Page 1</span>
+                  <button id="next-bike-page" disabled><i class="fas fa-chevron-right"></i></button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="bike-history-section" class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-history"></i> Historique des Motos</h2>
+              <div class="filter-actions">
+                <select id="bike-filter-type">
+                  <option value="all">Tous les types</option>
+                  <option value="bike">Motos</option>
+                  <option value="maintenance">Maintenance</option>
+                  <option value="fuel">Carburant</option>
+                </select>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="timeline" id="bike-history">
+              
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div id="generators-tab" class="tab-content">
+        <div class="grid-layout">
+          <section id="generator-form-section" class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-bolt"></i> Ajouter/Modifier un Groupe Électrogène</h2>
+              <button id="clear-generator-form" class="btn btn-sm btn-outline">Nouveau</button>
+            </div>
+            <div class="card-body">
+              <form id="generator-form" class="form-grid">
+                <div class="form-group">
+                  <label for="generator_immatriculation">Numéro d'inventaire</label>
+                  <input type="text" id="generator_immatriculation" placeholder="Ex: GEN001" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="generator_marque">Marque/Modèle</label>
+                  <input type="text" id="generator_marque" placeholder="Ex: Caterpillar 500kVA" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="generator_type">Type</label>
+                  <select id="generator_type" required>
+                    <option value="">Sélectionner...</option>
+                    <option value="diesel">Diesel</option>
+                    <option value="essence">Essence</option>
+                    <option value="gaz">Gaz</option>
+                    <option value="autre">Autre</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="generator_puissance">Puissance (kVA)</label>
+                  <input type="number" id="generator_puissance" placeholder="Ex: 500" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="generator_date_mise_service">Date de mise en service</label>
+                  <input type="text" id="generator_date_mise_service" placeholder="JJ MM AAAA" required />
+                  <small style="color: var(--text-light); font-size: 0.8rem;">Format: Jour Mois Année</small>
+                </div>
+                
+                <div class="form-group">
+                  <label for="generator_statut">Statut</label>
+                  <select id="generator_statut" required>
+                    <option value="en service">En service</option>
+                    <option value="en panne">En panne</option>
+                    <option value="en maintenance">En maintenance</option>
+                    <option value="hors service">Hors service</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="generator_localisation">Localisation</label>
+                  <select id="generator_localisation" required>
+                    <option value="fixe">Fixe</option>
+                    <option value="mobile">Mobile</option>
+                    <option value="autre-site">Affecté à un autre site temporaire</option>
+                  </select>
+                </div>
+                
+                <div class="form-group full-width">
+                  <label for="generator_observations">Observations</label>
+                  <textarea id="generator_observations" placeholder="Notes sur l'état du groupe électrogène"></textarea>
+                </div>
+                
+                <div class="form-actions full-width">
+                  <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Enregistrer</button>
+                  <button type="button" id="cancel-generator-edit" class="btn btn-outline">Annuler</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section id="generator-carburant-section" class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-gas-pump"></i> Ravitaillement Groupes Électrogènes</h2>
+            </div>
+            <div class="card-body">
+              <form id="generator-carburant-form" class="form-grid">
+                <div class="form-group">
+                  <label for="generator_carburant_groupe">Groupe Électrogène</label>
+                  <select id="generator_carburant_groupe" required>
+                    <option value="">Sélectionner un groupe...</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="generator_carburant_date">Date</label>
+                  <input type="text" id="generator_carburant_date" placeholder="JJ MM AAAA" required />
+                  <small style="color: var(--text-light); font-size: 0.8rem;">Format: Jour Mois Année</small>
+                </div>
+                
+                <div class="form-group">
+                  <label for="generator_carburant_quantite_ravitailler">Quantité ravitaillée (L)</label>
+                  <input type="number" step="0.1" id="generator_carburant_quantite_ravitailler" placeholder="Ex: 45.5" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="generator_carburant_heure_marche">Heure de marche</label>
+                  <input type="time" id="generator_carburant_heure_marche" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="generator_carburant_heure_arret">Heure d'arrêt</label>
+                  <input type="time" id="generator_carburant_heure_arret" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="generator_carburant_temps_fonctionnement">Temps de fonctionnement</label>
+                  <input type="text" id="generator_carburant_temps_fonctionnement" placeholder="Calcul automatique" readonly />
+                  <small style="color: var(--text-light); font-size: 0.8rem;">Calculé automatiquement</small>
+                </div>
+                
+                <div class="form-group">
+                  <label for="generator_carburant_quantite_consommee_heure">Quantité consommée par heure (L/h)</label>
+                  <input type="number" step="0.1" id="generator_carburant_quantite_consommee_heure" placeholder="Ex: 12.5" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="generator_carburant_prix_unitaire">Prix Unitaire (GNF)</label>
+                  <input type="number" step="0.01" id="generator_carburant_prix_unitaire" placeholder="Ex: 1250" required />
+                </div>
+                
+                <div class="form-group">
+                  <label for="generator_carburant_cout">Coût Total (calculé)</label>
+                  <input type="number" step="0.01" id="generator_carburant_cout" placeholder="Calcul automatique" readonly />
+                </div>
+                
+                <div class="form-group full-width">
+                  <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Ajouter Ravitaillement</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section id="generator-maintenance-section" class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-tools"></i> Maintenance des Groupes Électrogènes</h2>
+            </div>
+            <div class="card-body">
+              <form id="generator-maintenance-form" class="form-grid">
+                <div class="form-group">
+                  <label for="generator_maintenance_groupe">Groupe Électrogène</label>
+                  <select id="generator_maintenance_groupe" required>
+                    <option value="">Sélectionner un groupe...</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="generator_maintenance_date">Date</label>
+                  <input type="text" id="generator_maintenance_date" placeholder="JJ MM AAAA" required />
+                  <small style="color: var(--text-light); font-size: 0.8rem;">Format: Jour Mois Année</small>
+                </div>
+                
+                <div class="form-group">
+                  <label for="generator_maintenance_type">Type de maintenance</label>
+                  <select id="generator_maintenance_type" required>
+                    <option value="entretien_preventif">Entretien préventif</option>
+                    <option value="entretien_correctif">Entretien correctif</option>
+                    <option value="changement_filtres">Changement des filtres</option>
+                    <option value="vidange_huile">Vidange d'huile</option>
+                    <option value="nettoyage_injecteurs">Nettoyage injecteurs</option>
+                    <option value="revision_moteur">Révision moteur</option>
+                    <option value="controle_electrique">Contrôle électrique</option>
+                    <option value="changement_batterie">Changement batterie</option>
+                    <option value="autre">Autre</option>
+                  </select>
+                </div>
+                
+                <div class="form-group">
+                  <label for="generator_maintenance_cout">Coût (GNF)</label>
+                  <input type="number" step="0.01" id="generator_maintenance_cout" placeholder="Ex: 450000" required />
+                </div>
+                
+                <div class="form-group full-width">
+                  <label for="generator_maintenance_description">Description</label>
+                  <textarea id="generator_maintenance_description" placeholder="Détails de la maintenance, pièces remplacées..."></textarea>
+                </div>
+                
+                <div class="form-group full-width">
+                  <button type="submit" class="btn btn-primary"><i class="fas fa-plus"></i> Ajouter Maintenance</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section id="generators-list" class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-list"></i> Liste des Groupes Électrogènes</h2>
+              <div class="search-box">
+                <input type="text" id="search-generator" placeholder="Rechercher groupe...">
+                <i class="fas fa-search"></i>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="table-responsive">
+                <table id="generators-table">
+                  <thead>
+                    <tr>
+                      <th>N° Inventaire</th>
+                      <th>Marque/Modèle</th>
+                      <th>Puissance</th>
+                      <th>Type</th>
+                      <th>Statut</th>
+                      <th>Localisation</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="liste-generators">
+                  
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-footer">
+                <div class="table-info" id="generator-count">0 groupes</div>
+                <div class="pagination">
+                  <button id="prev-generator-page" disabled><i class="fas fa-chevron-left"></i></button>
+                  <span id="generator-page-info">Page 1</span>
+                  <button id="next-generator-page" disabled><i class="fas fa-chevron-right"></i></button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="generator-history-section" class="card">
+            <div class="card-header">
+              <h2><i class="fas fa-history"></i> Historique des Groupes Électrogènes</h2>
+              <div class="filter-actions">
+                <select id="generator-filter-type">
+                  <option value="all">Tous les types</option>
+                  <option value="generator">Groupes</option>
+                  <option value="fuel">Carburant</option>
+                  <option value="maintenance">Maintenance</option>
+                </select>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="timeline" id="generator-history">
+              
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <div id="vehicle-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modal-title">Détails du Véhicule</h3>
+          <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body" id="vehicle-details">
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline close-modal">Fermer</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="bike-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="bike-modal-title">Détails de la Moto</h3>
+          <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body" id="bike-details">
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline close-modal">Fermer</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="generator-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="generator-modal-title">Détails du Groupe Électrogène</h3>
+          <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body" id="generator-details">
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline close-modal">Fermer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+  <script>
+    // Gestionnaire de mots de passe (stockés dans localStorage)
+    class PasswordManager {
+      constructor() {
+        this.defaultUsers = {
+          'admin': 'admin123',
+          'gestionnaire': 'gestion123',
+          'facteur': 'facteur123'
+        };
+        this.loadPasswords();
+      }
+
+      loadPasswords() {
+        const saved = localStorage.getItem('fleet_passwords');
+        if (saved) {
+          this.users = JSON.parse(saved);
+        } else {
+          this.users = { ...this.defaultUsers };
+          this.savePasswords();
+        }
+      }
+
+      savePasswords() {
+        localStorage.setItem('fleet_passwords', JSON.stringify(this.users));
+      }
+
+      validateUser(username, password) {
+        return this.users[username] && this.users[username] === password;
+      }
+
+      changePassword(username, oldPassword, newPassword) {
+        if (!this.users[username]) {
+          return { success: false, message: 'Utilisateur non trouvé' };
+        }
+        
+        if (this.users[username] !== oldPassword) {
+          return { success: false, message: 'Mot de passe actuel incorrect' };
+        }
+        
+        if (newPassword.length < 8) {
+          return { success: false, message: 'Le nouveau mot de passe doit contenir au moins 8 caractères' };
+        }
+        
+        this.users[username] = newPassword;
+        this.savePasswords();
+        return { success: true, message: 'Mot de passe changé avec succès' };
+      }
+
+      resetToDefault() {
+        this.users = { ...this.defaultUsers };
+        this.savePasswords();
+      }
+
+      getUsername() {
+        return sessionStorage.getItem('fleet_username') || localStorage.getItem('fleet_username');
+      }
+    }
+
+    const passwordManager = new PasswordManager();
+    let currentUser = null;
+
+    // Vérifier si l'utilisateur est déjà connecté
+    function checkAuth() {
+      const isAuthenticated = sessionStorage.getItem('fleetAuth') === 'true' || localStorage.getItem('fleetAuth') === 'true';
+      const username = sessionStorage.getItem('fleet_username') || localStorage.getItem('fleet_username');
+      
+      if (isAuthenticated && username) {
+        currentUser = username;
+        document.getElementById('current-user').textContent = username;
+        document.getElementById('login-container').style.display = 'none';
+        document.getElementById('main-app').classList.add('visible');
+        initApp();
+      } else {
+        document.getElementById('login-container').style.display = 'flex';
+        document.getElementById('main-app').classList.remove('visible');
+      }
+    }
+
+    // Gestionnaire de connexion
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const remember = false;
+      const errorElement = document.getElementById('login-error');
+
+      if (passwordManager.validateUser(username, password)) {
+        currentUser = username;
+        
+        if (remember) {
+          localStorage.setItem('fleetAuth', 'true');
+          localStorage.setItem('fleet_username', username);
+        } else {
+          sessionStorage.setItem('fleetAuth', 'true');
+          sessionStorage.setItem('fleet_username', username);
+        }
+        
+        document.getElementById('current-user').textContent = username;
+        document.getElementById('login-container').style.display = 'none';
+        document.getElementById('main-app').classList.add('visible');
+        errorElement.textContent = '';
+        document.getElementById('password').value = '';
+        document.getElementById('username').value = '';
+        
+        showToast(`Bienvenue ${username} !`, 'success');
+        initApp();
+      } else {
+        errorElement.textContent = 'Nom d\'utilisateur ou mot de passe incorrect';
+      }
+    });
+
+    // Gestionnaire de déconnexion
+    document.getElementById('logout-btn').addEventListener('click', function() {
+      localStorage.removeItem('fleetAuth');
+      localStorage.removeItem('fleet_username');
+      sessionStorage.removeItem('fleetAuth');
+      sessionStorage.removeItem('fleet_username');
+      currentUser = null;
+      
+      document.getElementById('login-container').style.display = 'flex';
+      document.getElementById('main-app').classList.remove('visible');
+      showToast('Déconnexion réussie', 'success');
+    });
+
+    // Gestionnaire de changement de mot de passe
+    document.getElementById('change-password').addEventListener('click', function() {
+      document.getElementById('change-password-modal').classList.add('show');
+      document.getElementById('current-password').value = '';
+      document.getElementById('new-password').value = '';
+      document.getElementById('confirm-password').value = '';
+      document.getElementById('password-strength-bar').className = 'password-strength-bar';
+    });
+
+    document.getElementById('close-password-modal').addEventListener('click', function() {
+      document.getElementById('change-password-modal').classList.remove('show');
+    });
+
+    document.getElementById('cancel-password-change').addEventListener('click', function() {
+      document.getElementById('change-password-modal').classList.remove('show');
+    });
+
+    // Validation du mot de passe en temps réel
+    document.getElementById('new-password').addEventListener('input', function() {
+      const password = this.value;
+      const strengthBar = document.getElementById('password-strength-bar');
+      const requirements = document.getElementById('password-requirements');
+      
+      if (password.length >= 8) {
+        if (password.length >= 12 && /[!@#$%^&*]/.test(password) && /[A-Z]/.test(password) && /[0-9]/.test(password)) {
+          strengthBar.className = 'password-strength-bar strong';
+          requirements.textContent = 'Mot de passe fort';
+        } else if (password.length >= 8) {
+          strengthBar.className = 'password-strength-bar medium';
+          requirements.textContent = 'Mot de passe moyen';
+        }
+      } else {
+        strengthBar.className = 'password-strength-bar weak';
+        requirements.textContent = 'Le mot de passe doit contenir au moins 8 caractères';
+      }
+    });
+
+    document.getElementById('save-password-change').addEventListener('click', function() {
+      const currentPassword = document.getElementById('current-password').value;
+      const newPassword = document.getElementById('new-password').value;
+      const confirmPassword = document.getElementById('confirm-password').value;
+
+      if (!currentUser) {
+        showToast('Erreur: utilisateur non connecté', 'error');
+        return;
+      }
+
+      if (newPassword !== confirmPassword) {
+        showToast('Les nouveaux mots de passe ne correspondent pas', 'error');
+        return;
+      }
+
+      const result = passwordManager.changePassword(currentUser, currentPassword, newPassword);
+      
+      if (result.success) {
+        showToast(result.message, 'success');
+        document.getElementById('change-password-modal').classList.remove('show');
+      } else {
+        showToast(result.message, 'error');
+      }
+    });
+
+    // Gestionnaire de base de données locale (IndexedDB)
+    class LocalDatabase {
+      constructor() {
+        this.dbName = 'FleetManagementDB';
+        this.version = 1;
+        this.db = null;
+        this.stores = {
+          vehicles: 'id',
+          vehicleFuel: 'id',
+          vehicleMaintenance: 'id',
+          bikes: 'id',
+          bikeFuel: 'id',
+          bikeMaintenance: 'id',
+          generators: 'id',
+          generatorFuel: 'id',
+          generatorMaintenance: 'id'
+        };
+      }
+
+      async init() {
+        return new Promise((resolve, reject) => {
+          const request = indexedDB.open(this.dbName, this.version);
+
+          request.onerror = () => {
+            console.error('Erreur d\'ouverture de la base de données');
+            reject(request.error);
+          };
+
+          request.onsuccess = () => {
+            this.db = request.result;
+            console.log('Base de données ouverte avec succès');
+            resolve();
+          };
+
+          request.onupgradeneeded = (event) => {
+            const db = event.target.result;
+            
+            // Créer les object stores
+            Object.entries(this.stores).forEach(([store, keyPath]) => {
+              if (!db.objectStoreNames.contains(store)) {
+                const objectStore = db.createObjectStore(store, { keyPath: 'id', autoIncrement: true });
+                
+                // Créer des index pour faciliter les recherches
+                if (store === 'vehicles' || store === 'bikes' || store === 'generators') {
+                  objectStore.createIndex('immatriculation', 'immatriculation', { unique: false });
+                  objectStore.createIndex('statut', 'statut', { unique: false });
+                }
+                
+                if (store.includes('Fuel') || store.includes('Maintenance')) {
+                  objectStore.createIndex('vehicle_id', 'vehicle_id', { unique: false });
+                  objectStore.createIndex('bike_id', 'bike_id', { unique: false });
+                  objectStore.createIndex('generator_id', 'generator_id', { unique: false });
+                  objectStore.createIndex('date', 'date', { unique: false });
+                }
+                
+                objectStore.createIndex('created_at', 'created_at', { unique: false });
+              }
+            });
+          };
+        });
+      }
+
+      async getAll(storeName) {
+        return new Promise((resolve, reject) => {
+          if (!this.db) {
+            reject(new Error('Base de données non initialisée'));
+            return;
+          }
+
+          const transaction = this.db.transaction(storeName, 'readonly');
+          const store = transaction.objectStore(storeName);
+          const request = store.getAll();
+
+          request.onsuccess = () => resolve(request.result || []);
+          request.onerror = () => reject(request.error);
+        });
+      }
+
+      async add(storeName, data) {
+        return new Promise((resolve, reject) => {
+          if (!this.db) {
+            reject(new Error('Base de données non initialisée'));
+            return;
+          }
+
+          const item = {
+            ...data,
+            created_at: data.created_at || new Date().toISOString(),
+            updated_at: data.updated_at || new Date().toISOString()
+          };
+
+          const transaction = this.db.transaction(storeName, 'readwrite');
+          const store = transaction.objectStore(storeName);
+          const request = store.add(item);
+
+          request.onsuccess = () => resolve({ ...item, id: request.result });
+          request.onerror = () => reject(request.error);
+        });
+      }
+
+      async update(storeName, id, data) {
+        return new Promise((resolve, reject) => {
+          if (!this.db) {
+            reject(new Error('Base de données non initialisée'));
+            return;
+          }
+
+          const transaction = this.db.transaction(storeName, 'readwrite');
+          const store = transaction.objectStore(storeName);
+          
+          const getRequest = store.get(id);
+          
+          getRequest.onsuccess = () => {
+            const existing = getRequest.result;
+            if (!existing) {
+              reject(new Error('Enregistrement non trouvé'));
+              return;
+            }
+
+            const updated = {
+              ...existing,
+              ...data,
+              updated_at: new Date().toISOString()
+            };
+
+            const putRequest = store.put(updated);
+            putRequest.onsuccess = () => resolve(updated);
+            putRequest.onerror = () => reject(putRequest.error);
+          };
+
+          getRequest.onerror = () => reject(getRequest.error);
+        });
+      }
+
+      async delete(storeName, id) {
+        return new Promise((resolve, reject) => {
+          if (!this.db) {
+            reject(new Error('Base de données non initialisée'));
+            return;
+          }
+
+          const transaction = this.db.transaction(storeName, 'readwrite');
+          const store = transaction.objectStore(storeName);
+          const request = store.delete(id);
+
+          request.onsuccess = () => resolve();
+          request.onerror = () => reject(request.error);
+        });
+      }
+
+      async deleteByIndex(storeName, indexName, value) {
+        return new Promise((resolve, reject) => {
+          if (!this.db) {
+            reject(new Error('Base de données non initialisée'));
+            return;
+          }
+
+          const transaction = this.db.transaction(storeName, 'readwrite');
+          const store = transaction.objectStore(storeName);
+          const index = store.index(indexName);
+          const request = index.getAll(value);
+
+          request.onsuccess = () => {
+            const items = request.result;
+            const deletePromises = items.map(item => 
+              new Promise((res, rej) => {
+                const deleteRequest = store.delete(item.id);
+                deleteRequest.onsuccess = res;
+                deleteRequest.onerror = rej;
+              })
+            );
+
+            Promise.all(deletePromises)
+              .then(() => resolve())
+              .catch(reject);
+          };
+
+          request.onerror = () => reject(request.error);
+        });
+      }
+    }
+
+    // État de l'application
+    let vehicles = [];
+    let fuelRecords = [];
+    let bikes = [];
+    let bikeMaintenance = [];
+    let vehicleMaintenance = [];
+    let bikeFuelRecords = [];
+    let generators = [];
+    let generatorFuelRecords = [];
+    let generatorMaintenance = [];
+
+    let db;
+
+    // Initialisation de la base de données
+    async function initDatabase() {
+      db = new LocalDatabase();
+      try {
+        await db.init();
+        await loadAllData();
+        showToast('Base de données chargée avec succès', 'success');
+      } catch (error) {
+        console.error('Erreur d\'initialisation de la base de données:', error);
+        showToast('Erreur lors du chargement de la base de données', 'error');
+      }
+    }
+
+    // Chargement de toutes les données
+    async function loadAllData() {
+      try {
+        const [
+          vehiclesData,
+          fuelData,
+          vehicleMaintData,
+          bikesData,
+          bikeMaintData,
+          bikeFuelData,
+          generatorsData,
+          generatorFuelData,
+          generatorMaintData
+        ] = await Promise.all([
+          db.getAll('vehicles'),
+          db.getAll('vehicleFuel'),
+          db.getAll('vehicleMaintenance'),
+          db.getAll('bikes'),
+          db.getAll('bikeMaintenance'),
+          db.getAll('bikeFuel'),
+          db.getAll('generators'),
+          db.getAll('generatorFuel'),
+          db.getAll('generatorMaintenance')
+        ]);
+
+        vehicles = vehiclesData.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        fuelRecords = fuelData.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        vehicleMaintenance = vehicleMaintData.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        bikes = bikesData.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        bikeMaintenance = bikeMaintData.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        bikeFuelRecords = bikeFuelData.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        generators = generatorsData.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        generatorFuelRecords = generatorFuelData.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+        generatorMaintenance = generatorMaintData.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+
+        // Mettre à jour l'interface
+        renderVehiclesList();
+        renderBikesList();
+        renderGeneratorsList();
+        renderHistory();
+        renderBikeHistory();
+        renderGeneratorHistory();
+        
+        populateAllDropdowns();
+      } catch (error) {
+        console.error('Erreur lors du chargement des données:', error);
+        showToast('Erreur lors du chargement des données', 'error');
+      }
+    }
+
+    // Fonctions de chargement spécifiques
+    async function loadVehicles() {
+      vehicles = await db.getAll('vehicles');
+      vehicles.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      renderVehiclesList();
+      populateVehicleDropdowns();
+    }
+
+    async function loadFuelRecords() {
+      fuelRecords = await db.getAll('vehicleFuel');
+      fuelRecords.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      renderHistory();
+    }
+
+    async function loadVehicleMaintenance() {
+      vehicleMaintenance = await db.getAll('vehicleMaintenance');
+      vehicleMaintenance.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      renderHistory();
+    }
+
+    async function loadBikes() {
+      bikes = await db.getAll('bikes');
+      bikes.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      renderBikesList();
+      populateBikeDropdowns();
+    }
+
+    async function loadBikeMaintenance() {
+      bikeMaintenance = await db.getAll('bikeMaintenance');
+      bikeMaintenance.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      renderBikeHistory();
+    }
+
+    async function loadBikeFuelRecords() {
+      bikeFuelRecords = await db.getAll('bikeFuel');
+      bikeFuelRecords.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      renderBikeHistory();
+    }
+
+    async function loadGenerators() {
+      generators = await db.getAll('generators');
+      generators.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      renderGeneratorsList();
+      populateGeneratorDropdowns();
+    }
+
+    async function loadGeneratorFuelRecords() {
+      generatorFuelRecords = await db.getAll('generatorFuel');
+      generatorFuelRecords.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      renderGeneratorHistory();
+    }
+
+    async function loadGeneratorMaintenance() {
+      generatorMaintenance = await db.getAll('generatorMaintenance');
+      generatorMaintenance.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+      renderGeneratorHistory();
+    }
+
+    // Fonctions de rendu
+    function renderVehiclesList() {
+      const container = document.getElementById('liste-vehicules');
+      if (!container) return;
+      
+      container.innerHTML = '';
+      
+      vehicles.forEach(vehicle => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${vehicle.immatriculation || ''}</td>
+          <td>${vehicle.marque || ''}</td>
+          <td>${formatVehicleType(vehicle.type)}</td>
+          <td>${formatStatus(vehicle.statut)}</td>
+          <td><span class="localisation-status ${vehicle.localisation}">${formatLocalisation(vehicle.localisation)}</span></td>
+          <td>
+            <button class="btn btn-sm btn-outline edit-vehicle" data-id="${vehicle.id}"><i class="fas fa-edit"></i></button>
+            <button class="btn btn-sm btn-outline view-vehicle" data-id="${vehicle.id}"><i class="fas fa-eye"></i></button>
+            <button class="btn btn-sm btn-outline delete-vehicle" data-id="${vehicle.id}"><i class="fas fa-trash"></i></button>
+          </td>
+        `;
+        container.appendChild(tr);
+      });
+      
+      const countEl = document.getElementById('vehicule-count');
+      if (countEl) {
+        countEl.textContent = `${vehicles.length} véhicule${vehicles.length !== 1 ? 's' : ''}`;
+      }
+      
+      attachVehicleEventListeners();
+    }
+
+    function attachVehicleEventListeners() {
+      document.querySelectorAll('.edit-vehicle').forEach(btn => {
+        btn.removeEventListener('click', handleEditVehicle);
+        btn.addEventListener('click', handleEditVehicle);
+      });
+      
+      document.querySelectorAll('.view-vehicle').forEach(btn => {
+        btn.removeEventListener('click', handleViewVehicle);
+        btn.addEventListener('click', handleViewVehicle);
+      });
+      
+      document.querySelectorAll('.delete-vehicle').forEach(btn => {
+        btn.removeEventListener('click', handleDeleteVehicle);
+        btn.addEventListener('click', handleDeleteVehicle);
+      });
+    }
+
+    function handleEditVehicle(e) {
+      const id = parseInt(e.currentTarget.dataset.id);
+      editVehicle(id);
+    }
+
+    function handleViewVehicle(e) {
+      const id = parseInt(e.currentTarget.dataset.id);
+      viewVehicle(id);
+    }
+
+    function handleDeleteVehicle(e) {
+      const id = parseInt(e.currentTarget.dataset.id);
+      deleteVehicle(id);
+    }
+
+    function renderBikesList() {
+      const container = document.getElementById('liste-bikes');
+      if (!container) return;
+      
+      container.innerHTML = '';
+      
+      bikes.forEach(bike => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${bike.immatriculation || ''}</td>
+          <td>${bike.marque || ''}</td>
+          <td>${formatBikeType(bike.type)}</td>
+          <td><span class="bike-status ${bike.statut?.replace(' ', '-')}">${formatStatus(bike.statut)}</span></td>
+          <td><span class="localisation-status ${bike.localisation}">${formatLocalisation(bike.localisation)}</span></td>
+          <td>
+            <button class="btn btn-sm btn-outline edit-bike" data-id="${bike.id}"><i class="fas fa-edit"></i></button>
+            <button class="btn btn-sm btn-outline view-bike" data-id="${bike.id}"><i class="fas fa-eye"></i></button>
+            <button class="btn btn-sm btn-outline delete-bike" data-id="${bike.id}"><i class="fas fa-trash"></i></button>
+          </td>
+        `;
+        container.appendChild(tr);
+      });
+      
+      const countEl = document.getElementById('bike-count');
+      if (countEl) {
+        countEl.textContent = `${bikes.length} moto${bikes.length !== 1 ? 's' : ''}`;
+      }
+      
+      attachBikeEventListeners();
+    }
+
+    function attachBikeEventListeners() {
+      document.querySelectorAll('.edit-bike').forEach(btn => {
+        btn.removeEventListener('click', handleEditBike);
+        btn.addEventListener('click', handleEditBike);
+      });
+      
+      document.querySelectorAll('.view-bike').forEach(btn => {
+        btn.removeEventListener('click', handleViewBike);
+        btn.addEventListener('click', handleViewBike);
+      });
+      
+      document.querySelectorAll('.delete-bike').forEach(btn => {
+        btn.removeEventListener('click', handleDeleteBike);
+        btn.addEventListener('click', handleDeleteBike);
+      });
+    }
+
+    function handleEditBike(e) {
+      const id = parseInt(e.currentTarget.dataset.id);
+      editBike(id);
+    }
+
+    function handleViewBike(e) {
+      const id = parseInt(e.currentTarget.dataset.id);
+      viewBike(id);
+    }
+
+    function handleDeleteBike(e) {
+      const id = parseInt(e.currentTarget.dataset.id);
+      deleteBike(id);
+    }
+
+    function renderGeneratorsList() {
+      const container = document.getElementById('liste-generators');
+      if (!container) return;
+      
+      container.innerHTML = '';
+      
+      generators.forEach(generator => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${generator.immatriculation || ''}</td>
+          <td>${generator.marque || ''}</td>
+          <td>${generator.puissance || ''} kVA</td>
+          <td>${formatGeneratorType(generator.type)}</td>
+          <td>${formatStatus(generator.statut)}</td>
+          <td><span class="localisation-status ${generator.localisation}">${formatLocalisation(generator.localisation)}</span></td>
+          <td>
+            <button class="btn btn-sm btn-outline edit-generator" data-id="${generator.id}"><i class="fas fa-edit"></i></button>
+            <button class="btn btn-sm btn-outline view-generator" data-id="${generator.id}"><i class="fas fa-eye"></i></button>
+            <button class="btn btn-sm btn-outline delete-generator" data-id="${generator.id}"><i class="fas fa-trash"></i></button>
+          </td>
+        `;
+        container.appendChild(tr);
+      });
+      
+      const countEl = document.getElementById('generator-count');
+      if (countEl) {
+        countEl.textContent = `${generators.length} groupe${generators.length !== 1 ? 's' : ''} électrogène${generators.length !== 1 ? 's' : ''}`;
+      }
+      
+      attachGeneratorEventListeners();
+    }
+
+    function attachGeneratorEventListeners() {
+      document.querySelectorAll('.edit-generator').forEach(btn => {
+        btn.removeEventListener('click', handleEditGenerator);
+        btn.addEventListener('click', handleEditGenerator);
+      });
+      
+      document.querySelectorAll('.view-generator').forEach(btn => {
+        btn.removeEventListener('click', handleViewGenerator);
+        btn.addEventListener('click', handleViewGenerator);
+      });
+      
+      document.querySelectorAll('.delete-generator').forEach(btn => {
+        btn.removeEventListener('click', handleDeleteGenerator);
+        btn.addEventListener('click', handleDeleteGenerator);
+      });
+    }
+
+    function handleEditGenerator(e) {
+      const id = parseInt(e.currentTarget.dataset.id);
+      editGenerator(id);
+    }
+
+    function handleViewGenerator(e) {
+      const id = parseInt(e.currentTarget.dataset.id);
+      viewGenerator(id);
+    }
+
+    function handleDeleteGenerator(e) {
+      const id = parseInt(e.currentTarget.dataset.id);
+      deleteGenerator(id);
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('historique');
+      if (!container) return;
+      
+      container.innerHTML = '';
+      
+      const allHistory = [
+        ...vehicles.map(vehicle => ({
+          type: 'vehicle',
+          date: vehicle.updated_at || vehicle.created_at,
+          content: `Véhicule ${vehicle.immatriculation} - Statut: ${formatStatus(vehicle.statut)} - Localisation: ${formatLocalisation(vehicle.localisation)}`,
+          vehicle_id: vehicle.id
+        })),
+        ...fuelRecords.map(fuel => ({
+          type: 'fuel',
+          date: fuel.created_at,
+          content: `Ravitaillement de ${fuel.litres}L (${fuel.type}) pour ${getVehicleImmat(fuel.vehicle_id)} - ${fuel.km_parcouru} km parcourus - Coût: ${formatCurrency(fuel.cout)}`,
+          vehicle_id: fuel.vehicle_id
+        })),
+        ...vehicleMaintenance.map(maint => ({
+          type: 'maintenance',
+          date: maint.created_at,
+          content: `Maintenance ${formatMaintenanceType(maint.type)} effectuée sur ${getVehicleImmat(maint.vehicle_id)} - Coût: ${formatCurrency(maint.cout)}`,
+          vehicle_id: maint.vehicle_id
+        }))
+      ];
+      
+      allHistory.sort((a, b) => new Date(b.date) - new Date(a.date));
+      
+      const filterType = document.getElementById('filter-type')?.value || 'all';
+      const filteredHistory = filterType === 'all' 
+        ? allHistory 
+        : allHistory.filter(item => item.type === filterType);
+      
+      filteredHistory.slice(0, 10).forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'timeline-item';
+        div.innerHTML = `
+          <div class="timeline-date">${formatDate(item.date)}</div>
+          <div class="timeline-content">${item.content}</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function renderBikeHistory() {
+      const container = document.getElementById('bike-history');
+      if (!container) return;
+      
+      container.innerHTML = '';
+      
+      const allHistory = [
+        ...bikes.map(bike => ({
+          type: 'bike',
+          date: bike.updated_at || bike.created_at,
+          content: `Moto ${bike.immatriculation} - Statut: ${formatStatus(bike.statut)} - Localisation: ${formatLocalisation(bike.localisation)}`,
+          bike_id: bike.id
+        })),
+        ...bikeMaintenance.map(maint => ({
+          type: 'maintenance',
+          date: maint.created_at,
+          content: `Maintenance ${formatMaintenanceType(maint.type)} effectuée sur ${getBikeImmat(maint.bike_id)} - Coût: ${formatCurrency(maint.cout)}`,
+          bike_id: maint.bike_id
+        })),
+        ...bikeFuelRecords.map(fuel => ({
+          type: 'fuel',
+          date: fuel.created_at,
+          content: `Ravitaillement de ${fuel.litres}L (${fuel.type}) pour ${getBikeImmat(fuel.bike_id)} - ${fuel.km_parcouru} km parcourus - Coût: ${formatCurrency(fuel.cout)}`,
+          bike_id: fuel.bike_id
+        }))
+      ];
+      
+      allHistory.sort((a, b) => new Date(b.date) - new Date(a.date));
+      
+      const filterType = document.getElementById('bike-filter-type')?.value || 'all';
+      const filteredHistory = filterType === 'all' 
+        ? allHistory 
+        : allHistory.filter(item => item.type === filterType);
+      
+      filteredHistory.slice(0, 10).forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'timeline-item';
+        div.innerHTML = `
+          <div class="timeline-date">${formatDate(item.date)}</div>
+          <div class="timeline-content">${item.content}</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function renderGeneratorHistory() {
+      const container = document.getElementById('generator-history');
+      if (!container) return;
+      
+      container.innerHTML = '';
+      
+      const allHistory = [
+        ...generators.map(generator => ({
+          type: 'generator',
+          date: generator.updated_at || generator.created_at,
+          content: `Groupe électrogène ${generator.immatriculation} - Statut: ${formatStatus(generator.statut)} - Localisation: ${formatLocalisation(generator.localisation)}`,
+          generator_id: generator.id
+        })),
+        ...generatorFuelRecords.map(fuel => ({
+          type: 'fuel',
+          date: fuel.created_at,
+          content: `Ravitaillement de ${fuel.quantite_ravitailler}L pour ${getGeneratorImmat(fuel.generator_id)} - Temps: ${fuel.temps_fonctionnement} - Coût: ${formatCurrency(fuel.cout)}`,
+          generator_id: fuel.generator_id
+        })),
+        ...generatorMaintenance.map(maint => ({
+          type: 'maintenance',
+          date: maint.created_at,
+          content: `Maintenance ${formatGeneratorMaintenanceType(maint.type)} effectuée sur ${getGeneratorImmat(maint.generator_id)} - Coût: ${formatCurrency(maint.cout)}`,
+          generator_id: maint.generator_id
+        }))
+      ];
+      
+      allHistory.sort((a, b) => new Date(b.date) - new Date(a.date));
+      
+      const filterType = document.getElementById('generator-filter-type')?.value || 'all';
+      const filteredHistory = filterType === 'all' 
+        ? allHistory 
+        : allHistory.filter(item => item.type === filterType);
+      
+      filteredHistory.slice(0, 10).forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'timeline-item';
+        div.innerHTML = `
+          <div class="timeline-date">${formatDate(item.date)}</div>
+          <div class="timeline-content">${item.content}</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // Formatting Functions
+    function formatVehicleType(type) {
+      const types = {
+        'voiture': 'Voiture',
+        'camion': 'Camion',
+        'bus': 'Bus',
+        'pick-up': 'Pick-up',
+        'van': 'Van',
+        'fourgonette': 'Fourgonette',
+        'autre': 'Autre'
+      };
+      return types[type] || type || 'Non spécifié';
+    }
+
+    function formatBikeType(type) {
+      const types = {
+        'moto_cross': 'Moto Cross',
+        'moto_routiere': 'Moto Routière',
+        'scooter': 'Scooter',
+        'tricycle': 'Tricycle',
+        'autre': 'Autre'
+      };
+      return types[type] || type || 'Non spécifié';
+    }
+
+    function formatGeneratorType(type) {
+      const types = {
+        'diesel': 'Diesel',
+        'essence': 'Essence',
+        'gaz': 'Gaz',
+        'autre': 'Autre'
+      };
+      return types[type] || type || 'Non spécifié';
+    }
+
+    function formatMaintenanceType(type) {
+      const types = {
+        'entretien_kilometrique': 'Entretien kilométrique',
+        'freins': 'Freins',
+        'pneus': 'Pneus',
+        'climatisation': 'Climatisation',
+        'electrique': 'Problème électrique',
+        'moteur': 'Problème de moteur',
+        'carrosserie': 'Problème de carrosserie',
+        'suspension': 'Problème de suspension',
+        'autre': 'Autre maintenance'
+      };
+      return types[type] || type || 'Maintenance';
+    }
+
+    function formatGeneratorMaintenanceType(type) {
+      const types = {
+        'entretien_preventif': 'Entretien préventif',
+        'entretien_correctif': 'Entretien correctif',
+        'changement_filtres': 'Changement des filtres',
+        'vidange_huile': 'Vidange d\'huile',
+        'nettoyage_injecteurs': 'Nettoyage injecteurs',
+        'revision_moteur': 'Révision moteur',
+        'controle_electrique': 'Contrôle électrique',
+        'changement_batterie': 'Changement batterie',
+        'autre': 'Autre maintenance'
+      };
+      return types[type] || type || 'Maintenance';
+    }
+
+    function formatLocalisation(localisation) {
+      const localisations = {
+        'fixe': 'Fixe',
+        'mobile': 'Mobile',
+        'autre-site': 'Affecté à un autre site',
+        'garage': 'Garage',
+        'en_circulation': 'En circulation',
+        'au_bureau': 'Au Bureau'
+      };
+      return localisations[localisation] || localisation || 'Non spécifié';
+    }
+
+    function formatStatus(status) {
+      if (!status) return 'Non spécifié';
+      return status.charAt(0).toUpperCase() + status.slice(1);
+    }
+
+    function formatDate(dateString) {
+      if (!dateString) return 'Date inconnue';
+      try {
+        const options = { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' };
+        return new Date(dateString).toLocaleDateString('fr-FR', options);
+      } catch {
+        return dateString;
+      }
+    }
+
+    function formatCurrency(amount) {
+      if (amount === null || amount === undefined) return '0 GNF';
+      return Number(amount).toLocaleString('fr-GN', {
+        style: 'currency',
+        currency: 'GNF',
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0
+      }).replace('GNF', 'GNF').trim();
+    }
+
+    function formatToFrenchDate(dateString) {
+      if (!dateString) return '';
+      try {
+        return new Date(dateString).toLocaleDateString('fr-FR');
+      } catch {
+        return dateString;
+      }
+    }
+
+    function convertToStandardDate(dateString) {
+      if (!dateString) return '';
+      
+      const parts = dateString.trim().split(/\s+/);
+      if (parts.length === 3) {
+        const [day, month, year] = parts;
+        return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
+      }
+      return dateString;
+    }
+
+    function getVehicleImmat(id) {
+      const vehicle = vehicles.find(v => v.id === id);
+      return vehicle ? vehicle.immatriculation : 'Véhicule inconnu';
+    }
+
+    function getBikeImmat(id) {
+      const bike = bikes.find(b => b.id === id);
+      return bike ? bike.immatriculation : 'Moto inconnue';
+    }
+
+    function getGeneratorImmat(id) {
+      const generator = generators.find(g => g.id === id);
+      return generator ? generator.immatriculation : 'Groupe inconnu';
+    }
+
+    // Fonctions de population des listes déroulantes
+    function populateAllDropdowns() {
+      populateVehicleDropdowns();
+      populateBikeDropdowns();
+      populateGeneratorDropdowns();
+    }
+
+    function populateVehicleDropdowns() {
+      const fuelSelect = document.getElementById('carburant_vehicule');
+      const maintenanceSelect = document.getElementById('vehicle_maintenance_vehicule');
+      
+      if (fuelSelect) {
+        fuelSelect.innerHTML = '<option value="">Sélectionner un véhicule...</option>';
+        vehicles.forEach(vehicle => {
+          const option = document.createElement('option');
+          option.value = vehicle.id;
+          option.textContent = `${vehicle.immatriculation} - ${vehicle.marque}`;
+          fuelSelect.appendChild(option);
+        });
+      }
+      
+      if (maintenanceSelect) {
+        maintenanceSelect.innerHTML = '<option value="">Sélectionner un véhicule...</option>';
+        vehicles.forEach(vehicle => {
+          const option = document.createElement('option');
+          option.value = vehicle.id;
+          option.textContent = `${vehicle.immatriculation} - ${vehicle.marque}`;
+          maintenanceSelect.appendChild(option);
+        });
+      }
+    }
+
+    function populateBikeDropdowns() {
+      const maintenanceSelect = document.getElementById('maintenance_bike');
+      const fuelSelect = document.getElementById('bike_carburant_moto');
+      
+      if (maintenanceSelect) {
+        maintenanceSelect.innerHTML = '<option value="">Sélectionner une moto...</option>';
+        bikes.forEach(bike => {
+          const option = document.createElement('option');
+          option.value = bike.id;
+          option.textContent = `${bike.immatriculation} - ${bike.marque}`;
+          maintenanceSelect.appendChild(option);
+        });
+      }
+      
+      if (fuelSelect) {
+        fuelSelect.innerHTML = '<option value="">Sélectionner une moto...</option>';
+        bikes.forEach(bike => {
+          const option = document.createElement('option');
+          option.value = bike.id;
+          option.textContent = `${bike.immatriculation} - ${bike.marque}`;
+          fuelSelect.appendChild(option);
+        });
+      }
+    }
+
+    function populateGeneratorDropdowns() {
+      const fuelSelect = document.getElementById('generator_carburant_groupe');
+      const maintenanceSelect = document.getElementById('generator_maintenance_groupe');
+      
+      if (fuelSelect) {
+        fuelSelect.innerHTML = '<option value="">Sélectionner un groupe...</option>';
+        generators.forEach(generator => {
+          const option = document.createElement('option');
+          option.value = generator.id;
+          option.textContent = `${generator.immatriculation} - ${generator.marque}`;
+          fuelSelect.appendChild(option);
+        });
+      }
+      
+      if (maintenanceSelect) {
+        maintenanceSelect.innerHTML = '<option value="">Sélectionner un groupe...</option>';
+        generators.forEach(generator => {
+          const option = document.createElement('option');
+          option.value = generator.id;
+          option.textContent = `${generator.immatriculation} - ${generator.marque}`;
+          maintenanceSelect.appendChild(option);
+        });
+      }
+    }
+
+    // Fonctions d'édition
+    function editVehicle(id) {
+      const vehicle = vehicles.find(v => v.id === id);
+      if (!vehicle) return;
+      
+      document.getElementById('immatriculation').value = vehicle.immatriculation || '';
+      document.getElementById('marque').value = vehicle.marque || '';
+      document.getElementById('type').value = vehicle.type || '';
+      document.getElementById('date_circulation').value = vehicle.date_circulation || '';
+      document.getElementById('statut').value = vehicle.statut || 'en service';
+      document.getElementById('localisation').value = vehicle.localisation || 'en_circulation';
+      document.getElementById('chauffeur').value = vehicle.chauffeur || '';
+      document.getElementById('observations').value = vehicle.observations || '';
+      document.getElementById('departement').value = vehicle.departement || '';
+      document.getElementById('destination').value = vehicle.destination || '';
+      document.getElementById('motif_deplacement').value = vehicle.motif_deplacement || '';
+      document.getElementById('km_avant').value = vehicle.km_avant || '';
+      document.getElementById('km_apres').value = vehicle.km_apres || '';
+      document.getElementById('km_parcouru').value = vehicle.km_parcouru || '';
+      
+      document.getElementById('vehicule-form').setAttribute('data-edit-id', vehicle.id);
+      document.getElementById('form-section')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function viewVehicle(id) {
+      const vehicle = vehicles.find(v => v.id === id);
+      if (!vehicle) return;
+      
+      const fuelRecordsForVehicle = fuelRecords.filter(f => f.vehicle_id === id);
+      const maintenanceRecords = vehicleMaintenance.filter(m => m.vehicle_id === id);
+      
+      document.getElementById('modal-title').textContent = `Détails: ${vehicle.immatriculation || 'Véhicule'}`;
+      
+      let html = `
+        <div class="vehicle-details-grid">
+          <div class="detail-item">
+            <span class="detail-label">Marque/Modèle:</span>
+            <span class="detail-value">${vehicle.marque || 'Non spécifié'}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Type:</span>
+            <span class="detail-value">${formatVehicleType(vehicle.type)}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Mise en circulation:</span>
+            <span class="detail-value">${vehicle.date_circulation || 'Non spécifiée'}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Statut:</span>
+            <span class="detail-value">${formatStatus(vehicle.statut)}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Localisation:</span>
+            <span class="detail-value localisation-status ${vehicle.localisation}">${formatLocalisation(vehicle.localisation)}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Facteur:</span>
+            <span class="detail-value">${vehicle.chauffeur || 'Non assigné'}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Département:</span>
+            <span class="detail-value">${vehicle.departement || 'Non spécifié'}</span>
+          </div>
+          <div class="detail-item full-width">
+            <span class="detail-label">Observations:</span>
+            <span class="detail-value">${vehicle.observations || 'Aucune'}</span>
+          </div>
+        </div>
+      `;
+      
+      if (vehicle.destination) {
+        html += `
+          <h4 class="maintenance-title">Détails du Déplacement</h4>
+          <div class="maintenance-item">
+            <div class="maintenance-header">
+              <span class="maintenance-type">Destination: ${vehicle.destination}</span>
+              <span class="maintenance-date">Motif: ${vehicle.motif_deplacement || 'Non spécifié'}</span>
+            </div>
+            <div class="maintenance-cost">Kilométrage départ: ${vehicle.km_avant || 'N/A'} km</div>
+            <div class="maintenance-cost">Kilométrage arrivée: ${vehicle.km_apres || 'N/A'} km</div>
+            <div class="maintenance-cost">Distance parcourue: ${vehicle.km_parcouru || 'N/A'} km</div>
+          </div>
+        `;
+      }
+      
+      if (fuelRecordsForVehicle.length > 0) {
+        html += `
+          <h4 class="maintenance-title">Historique de ravitaillement</h4>
+          <div class="maintenance-list">
+            ${fuelRecordsForVehicle.map(fuel => `
+              <div class="maintenance-item">
+                <div class="maintenance-header">
+                  <span class="maintenance-type">${fuel.type || 'Carburant'}</span>
+                  <span class="maintenance-date">${formatDate(fuel.date)}</span>
+                </div>
+                <div class="maintenance-cost">Quantité: ${fuel.litres || 0}L</div>
+                <div class="maintenance-cost">Distance: ${fuel.km_parcouru || 0} km</div>
+                <div class="maintenance-cost">Consommation: ${fuel.consommation_100km || 0}L/100km</div>
+                <div class="maintenance-cost">Coût: ${formatCurrency(fuel.cout)}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      
+      if (maintenanceRecords.length > 0) {
+        html += `
+          <h4 class="maintenance-title">Historique de maintenance</h4>
+          <div class="maintenance-list">
+            ${maintenanceRecords.map(maint => `
+              <div class="maintenance-item">
+                <div class="maintenance-header">
+                  <span class="maintenance-type">${formatMaintenanceType(maint.type)}</span>
+                  <span class="maintenance-date">${formatDate(maint.date)}</span>
+                </div>
+                <div class="maintenance-cost">Coût: ${formatCurrency(maint.cout)}</div>
+                <div class="maintenance-description">${maint.description || 'Aucune description'}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      
+      document.getElementById('vehicle-details').innerHTML = html;
+      document.getElementById('vehicle-modal').classList.add('show');
+    }
+
+    async function deleteVehicle(id) {
+      if (!confirm('Êtes-vous sûr de vouloir supprimer ce véhicule ? Cette action est irréversible.')) return;
+      
+      try {
+        // Supprimer les enregistrements associés
+        await db.deleteByIndex('vehicleFuel', 'vehicle_id', id);
+        await db.deleteByIndex('vehicleMaintenance', 'vehicle_id', id);
+        
+        // Supprimer le véhicule
+        await db.delete('vehicles', id);
+        
+        await loadVehicles();
+        await loadFuelRecords();
+        await loadVehicleMaintenance();
+        showToast('Véhicule supprimé avec succès', 'success');
+      } catch (error) {
+        console.error('Erreur lors de la suppression:', error);
+        showToast('Erreur lors de la suppression', 'error');
+      }
+    }
+
+    function editBike(id) {
+      const bike = bikes.find(b => b.id === id);
+      if (!bike) return;
+      
+      document.getElementById('bike_immatriculation').value = bike.immatriculation || '';
+      document.getElementById('bike_marque').value = bike.marque || '';
+      document.getElementById('bike_type').value = bike.type || '';
+      document.getElementById('bike_date_circulation').value = bike.date_circulation || '';
+      document.getElementById('bike_statut').value = bike.statut || 'en service';
+      document.getElementById('bike_localisation').value = bike.localisation || 'en_circulation';
+      document.getElementById('bike_chauffeur').value = bike.chauffeur || '';
+      document.getElementById('bike_observations').value = bike.observations || '';
+      
+      document.getElementById('bike-form').setAttribute('data-edit-id', bike.id);
+      document.getElementById('bike-form-section')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function viewBike(id) {
+      const bike = bikes.find(b => b.id === id);
+      if (!bike) return;
+      
+      const maintenanceRecords = bikeMaintenance.filter(m => m.bike_id === id);
+      const fuelRecordsForBike = bikeFuelRecords.filter(f => f.bike_id === id);
+      
+      document.getElementById('bike-modal-title').textContent = `Détails: ${bike.immatriculation || 'Moto'}`;
+      
+      let html = `
+        <div class="bike-details-grid">
+          <div class="detail-item">
+            <span class="detail-label">Marque/Modèle:</span>
+            <span class="detail-value">${bike.marque || 'Non spécifié'}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Type:</span>
+            <span class="detail-value">${formatBikeType(bike.type)}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Mise en circulation:</span>
+            <span class="detail-value">${bike.date_circulation || 'Non spécifiée'}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Statut:</span>
+            <span class="detail-value bike-status ${bike.statut?.replace(' ', '-')}">${formatStatus(bike.statut)}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Localisation:</span>
+            <span class="detail-value localisation-status ${bike.localisation}">${formatLocalisation(bike.localisation)}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Facteur:</span>
+            <span class="detail-value">${bike.chauffeur || 'Non assigné'}</span>
+          </div>
+          <div class="detail-item full-width">
+            <span class="detail-label">Observations:</span>
+            <span class="detail-value">${bike.observations || 'Aucune'}</span>
+          </div>
+        </div>
+      `;
+      
+      if (fuelRecordsForBike.length > 0) {
+        html += `
+          <h4 class="maintenance-title">Historique de ravitaillement</h4>
+          <div class="maintenance-list">
+            ${fuelRecordsForBike.map(fuel => `
+              <div class="maintenance-item">
+                <div class="maintenance-header">
+                  <span class="maintenance-type">${fuel.type || 'Carburant'}</span>
+                  <span class="maintenance-date">${formatDate(fuel.date)}</span>
+                </div>
+                <div class="maintenance-cost">Quantité: ${fuel.litres || 0}L</div>
+                <div class="maintenance-cost">Distance: ${fuel.km_parcouru || 0} km</div>
+                <div class="maintenance-cost">Consommation: ${fuel.consommation_100km || 0}L/100km</div>
+                <div class="maintenance-cost">Coût: ${formatCurrency(fuel.cout)}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      
+      if (maintenanceRecords.length > 0) {
+        html += `
+          <h4 class="maintenance-title">Historique de maintenance</h4>
+          <div class="maintenance-list">
+            ${maintenanceRecords.map(maint => `
+              <div class="maintenance-item">
+                <div class="maintenance-header">
+                  <span class="maintenance-type">${formatMaintenanceType(maint.type)}</span>
+                  <span class="maintenance-date">${formatDate(maint.date)}</span>
+                </div>
+                <div class="maintenance-cost">Coût: ${formatCurrency(maint.cout)}</div>
+                <div class="maintenance-description">${maint.description || 'Aucune description'}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      
+      document.getElementById('bike-details').innerHTML = html;
+      document.getElementById('bike-modal').classList.add('show');
+    }
+
+    async function deleteBike(id) {
+      if (!confirm('Êtes-vous sûr de vouloir supprimer cette moto ? Cette action est irréversible.')) return;
+      
+      try {
+        await db.deleteByIndex('bikeFuel', 'bike_id', id);
+        await db.deleteByIndex('bikeMaintenance', 'bike_id', id);
+        await db.delete('bikes', id);
+        
+        await loadBikes();
+        await loadBikeFuelRecords();
+        await loadBikeMaintenance();
+        showToast('Moto supprimée avec succès', 'success');
+      } catch (error) {
+        console.error('Erreur lors de la suppression:', error);
+        showToast('Erreur lors de la suppression', 'error');
+      }
+    }
+
+    function editGenerator(id) {
+      const generator = generators.find(g => g.id === id);
+      if (!generator) return;
+      
+      document.getElementById('generator_immatriculation').value = generator.immatriculation || '';
+      document.getElementById('generator_marque').value = generator.marque || '';
+      document.getElementById('generator_type').value = generator.type || '';
+      document.getElementById('generator_puissance').value = generator.puissance || '';
+      document.getElementById('generator_date_mise_service').value = generator.date_mise_service || '';
+      document.getElementById('generator_statut').value = generator.statut || 'en service';
+      document.getElementById('generator_localisation').value = generator.localisation || 'fixe';
+      document.getElementById('generator_observations').value = generator.observations || '';
+      
+      document.getElementById('generator-form').setAttribute('data-edit-id', generator.id);
+      document.getElementById('generator-form-section')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function viewGenerator(id) {
+      const generator = generators.find(g => g.id === id);
+      if (!generator) return;
+      
+      const fuelRecordsForGenerator = generatorFuelRecords.filter(f => f.generator_id === id);
+      const maintenanceRecords = generatorMaintenance.filter(m => m.generator_id === id);
+      
+      document.getElementById('generator-modal-title').textContent = `Détails: ${generator.immatriculation || 'Groupe'}`;
+      
+      let html = `
+        <div class="generator-details-grid">
+          <div class="detail-item">
+            <span class="detail-label">Marque/Modèle:</span>
+            <span class="detail-value">${generator.marque || 'Non spécifié'}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Type:</span>
+            <span class="detail-value">${formatGeneratorType(generator.type)}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Puissance:</span>
+            <span class="detail-value">${generator.puissance || 0} kVA</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Mise en service:</span>
+            <span class="detail-value">${generator.date_mise_service || 'Non spécifiée'}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Statut:</span>
+            <span class="detail-value">${formatStatus(generator.statut)}</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Localisation:</span>
+            <span class="detail-value localisation-status ${generator.localisation}">${formatLocalisation(generator.localisation)}</span>
+          </div>
+          <div class="detail-item full-width">
+            <span class="detail-label">Observations:</span>
+            <span class="detail-value">${generator.observations || 'Aucune'}</span>
+          </div>
+        </div>
+      `;
+      
+      if (fuelRecordsForGenerator.length > 0) {
+        html += `
+          <h4 class="maintenance-title">Historique de ravitaillement</h4>
+          <div class="maintenance-list">
+            ${fuelRecordsForGenerator.map(fuel => `
+              <div class="maintenance-item">
+                <div class="maintenance-header">
+                  <span class="maintenance-date">${formatDate(fuel.date)}</span>
+                </div>
+                <div class="maintenance-cost">Marche: ${fuel.heure_marche || 'N/A'} - Arrêt: ${fuel.heure_arret || 'N/A'}</div>
+                <div class="maintenance-cost">Quantité ravitaillée: ${fuel.quantite_ravitailler || 0}L</div>
+                <div class="maintenance-cost">Temps fonctionnement: ${fuel.temps_fonctionnement || '00:00'}</div>
+                <div class="maintenance-cost">Consommation: ${fuel.quantite_consommee_heure || 0} L/h</div>
+                <div class="maintenance-cost">Coût: ${formatCurrency(fuel.cout)}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      
+      if (maintenanceRecords.length > 0) {
+        html += `
+          <h4 class="maintenance-title">Historique de maintenance</h4>
+          <div class="maintenance-list">
+            ${maintenanceRecords.map(maint => `
+              <div class="maintenance-item">
+                <div class="maintenance-header">
+                  <span class="maintenance-type">${formatGeneratorMaintenanceType(maint.type)}</span>
+                  <span class="maintenance-date">${formatDate(maint.date)}</span>
+                </div>
+                <div class="maintenance-cost">Coût: ${formatCurrency(maint.cout)}</div>
+                <div class="maintenance-description">${maint.description || 'Aucune description'}</div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      
+      document.getElementById('generator-details').innerHTML = html;
+      document.getElementById('generator-modal').classList.add('show');
+    }
+
+    async function deleteGenerator(id) {
+      if (!confirm('Êtes-vous sûr de vouloir supprimer ce groupe électrogène ? Cette action est irréversible.')) return;
+      
+      try {
+        await db.deleteByIndex('generatorFuel', 'generator_id', id);
+        await db.deleteByIndex('generatorMaintenance', 'generator_id', id);
+        await db.delete('generators', id);
+        
+        await loadGenerators();
+        await loadGeneratorFuelRecords();
+        await loadGeneratorMaintenance();
+        showToast('Groupe électrogène supprimé avec succès', 'success');
+      } catch (error) {
+        console.error('Erreur lors de la suppression:', error);
+        showToast('Erreur lors de la suppression', 'error');
+      }
+    }
+
+    // Fonctions pour les formulaires
+    async function handleVehicleSubmit(e) {
+      e.preventDefault();
+      
+      const formData = {
+        immatriculation: document.getElementById('immatriculation').value,
+        marque: document.getElementById('marque').value,
+        type: document.getElementById('type').value,
+        date_circulation: document.getElementById('date_circulation').value,
+        statut: document.getElementById('statut').value,
+        localisation: document.getElementById('localisation').value,
+        chauffeur: document.getElementById('chauffeur').value,
+        observations: document.getElementById('observations').value,
+        departement: document.getElementById('departement').value,
+        destination: document.getElementById('destination').value,
+        motif_deplacement: document.getElementById('motif_deplacement').value,
+        km_avant: parseFloat(document.getElementById('km_avant').value) || 0,
+        km_apres: parseFloat(document.getElementById('km_apres').value) || 0,
+        km_parcouru: parseFloat(document.getElementById('km_parcouru').value) || 0,
+        created_at: new Date().toISOString()
+      };
+      
+      const vehicleId = e.target.getAttribute('data-edit-id');
+      
+      try {
+        if (vehicleId) {
+          await db.update('vehicles', parseInt(vehicleId), formData);
+          showToast('Véhicule modifié avec succès', 'success');
+        } else {
+          await db.add('vehicles', formData);
+          showToast('Véhicule ajouté avec succès', 'success');
+        }
+        
+        e.target.reset();
+        e.target.removeAttribute('data-edit-id');
+        await loadVehicles();
+      } catch (error) {
+        console.error('Erreur lors de l\'enregistrement:', error);
+        showToast('Erreur lors de l\'enregistrement', 'error');
+      }
+    }
+
+    async function handleFuelSubmit(e) {
+      e.preventDefault();
+      
+      const kmDepart = parseFloat(document.getElementById('carburant_km_depart').value);
+      const kmArrivee = parseFloat(document.getElementById('carburant_km_arrivee').value);
+      const litres = parseFloat(document.getElementById('carburant_litres').value);
+      const prixUnitaire = parseFloat(document.getElementById('carburant_prix_unitaire').value);
+      
+      const formData = {
+        vehicle_id: parseInt(document.getElementById('carburant_vehicule').value),
+        date: document.getElementById('carburant_date').value,
+        km_depart: kmDepart,
+        km_arrivee: kmArrivee,
+        km_parcouru: kmArrivee - kmDepart,
+        litres: litres,
+        consommation_100km: document.getElementById('carburant_consommation_100km').value,
+        prix_unitaire: prixUnitaire,
+        cout: litres * prixUnitaire,
+        type: document.getElementById('carburant_type').value,
+        created_at: new Date().toISOString()
+      };
+      
+      try {
+        await db.add('vehicleFuel', formData);
+        e.target.reset();
+        await loadFuelRecords();
+        showToast('Ravitaillement enregistré avec succès', 'success');
+      } catch (error) {
+        console.error('Erreur lors de l\'enregistrement:', error);
+        showToast('Erreur lors de l\'enregistrement', 'error');
+      }
+    }
+
+    async function handleVehicleMaintenanceSubmit(e) {
+      e.preventDefault();
+      
+      const formData = {
+        vehicle_id: parseInt(document.getElementById('vehicle_maintenance_vehicule').value),
+        date: document.getElementById('vehicle_maintenance_date').value,
+        type: document.getElementById('vehicle_maintenance_type').value,
+        cout: parseFloat(document.getElementById('vehicle_maintenance_cout').value) || 0,
+        description: document.getElementById('vehicle_maintenance_description').value,
+        created_at: new Date().toISOString()
+      };
+      
+      try {
+        await db.add('vehicleMaintenance', formData);
+        e.target.reset();
+        await loadVehicleMaintenance();
+        showToast('Maintenance enregistrée avec succès', 'success');
+      } catch (error) {
+        console.error('Erreur lors de l\'enregistrement:', error);
+        showToast('Erreur lors de l\'enregistrement', 'error');
+      }
+    }
+
+    async function handleBikeSubmit(e) {
+      e.preventDefault();
+      
+      const formData = {
+        immatriculation: document.getElementById('bike_immatriculation').value,
+        marque: document.getElementById('bike_marque').value,
+        type: document.getElementById('bike_type').value,
+        date_circulation: document.getElementById('bike_date_circulation').value,
+        statut: document.getElementById('bike_statut').value,
+        localisation: document.getElementById('bike_localisation').value,
+        chauffeur: document.getElementById('bike_chauffeur').value,
+        observations: document.getElementById('bike_observations').value,
+        created_at: new Date().toISOString()
+      };
+      
+      const bikeId = e.target.getAttribute('data-edit-id');
+      
+      try {
+        if (bikeId) {
+          await db.update('bikes', parseInt(bikeId), formData);
+          showToast('Moto modifiée avec succès', 'success');
+        } else {
+          await db.add('bikes', formData);
+          showToast('Moto ajoutée avec succès', 'success');
+        }
+        
+        e.target.reset();
+        e.target.removeAttribute('data-edit-id');
+        await loadBikes();
+      } catch (error) {
+        console.error('Erreur lors de l\'enregistrement:', error);
+        showToast('Erreur lors de l\'enregistrement', 'error');
+      }
+    }
+
+    async function handleBikeFuelSubmit(e) {
+      e.preventDefault();
+      
+      const kmDepart = parseFloat(document.getElementById('bike_carburant_km_depart').value);
+      const kmArrivee = parseFloat(document.getElementById('bike_carburant_km_arrivee').value);
+      const litres = parseFloat(document.getElementById('bike_carburant_litres').value);
+      const prixUnitaire = parseFloat(document.getElementById('bike_carburant_prix_unitaire').value);
+      
+      const formData = {
+        bike_id: parseInt(document.getElementById('bike_carburant_moto').value),
+        date: document.getElementById('bike_carburant_date').value,
+        km_depart: kmDepart,
+        km_arrivee: kmArrivee,
+        km_parcouru: kmArrivee - kmDepart,
+        litres: litres,
+        consommation_100km: document.getElementById('bike_carburant_consommation_100km').value,
+        prix_unitaire: prixUnitaire,
+        cout: litres * prixUnitaire,
+        type: document.getElementById('bike_carburant_type').value,
+        created_at: new Date().toISOString()
+      };
+      
+      try {
+        await db.add('bikeFuel', formData);
+        e.target.reset();
+        await loadBikeFuelRecords();
+        showToast('Ravitaillement enregistré avec succès', 'success');
+      } catch (error) {
+        console.error('Erreur lors de l\'enregistrement:', error);
+        showToast('Erreur lors de l\'enregistrement', 'error');
+      }
+    }
+
+    async function handleBikeMaintenanceSubmit(e) {
+      e.preventDefault();
+      
+      const formData = {
+        bike_id: parseInt(document.getElementById('maintenance_bike').value),
+        date: document.getElementById('maintenance_date').value,
+        type: document.getElementById('maintenance_type').value,
+        cout: parseFloat(document.getElementById('maintenance_cout').value) || 0,
+        description: document.getElementById('maintenance_description').value,
+        created_at: new Date().toISOString()
+      };
+      
+      try {
+        await db.add('bikeMaintenance', formData);
+        e.target.reset();
+        await loadBikeMaintenance();
+        showToast('Maintenance enregistrée avec succès', 'success');
+      } catch (error) {
+        console.error('Erreur lors de l\'enregistrement:', error);
+        showToast('Erreur lors de l\'enregistrement', 'error');
+      }
+    }
+
+    async function handleGeneratorSubmit(e) {
+      e.preventDefault();
+      
+      const formData = {
+        immatriculation: document.getElementById('generator_immatriculation').value,
+        marque: document.getElementById('generator_marque').value,
+        type: document.getElementById('generator_type').value,
+        puissance: parseFloat(document.getElementById('generator_puissance').value),
+        date_mise_service: document.getElementById('generator_date_mise_service').value,
+        statut: document.getElementById('generator_statut').value,
+        localisation: document.getElementById('generator_localisation').value,
+        observations: document.getElementById('generator_observations').value,
+        created_at: new Date().toISOString()
+      };
+      
+      const generatorId = e.target.getAttribute('data-edit-id');
+      
+      try {
+        if (generatorId) {
+          await db.update('generators', parseInt(generatorId), formData);
+          showToast('Groupe modifié avec succès', 'success');
+        } else {
+          await db.add('generators', formData);
+          showToast('Groupe ajouté avec succès', 'success');
+        }
+        
+        e.target.reset();
+        e.target.removeAttribute('data-edit-id');
+        await loadGenerators();
+      } catch (error) {
+        console.error('Erreur lors de l\'enregistrement:', error);
+        showToast('Erreur lors de l\'enregistrement', 'error');
+      }
+    }
+
+    async function handleGeneratorFuelSubmit(e) {
+      e.preventDefault();
+      
+      const quantite = parseFloat(document.getElementById('generator_carburant_quantite_ravitailler').value);
+      const prixUnitaire = parseFloat(document.getElementById('generator_carburant_prix_unitaire').value);
+      const heureMarche = document.getElementById('generator_carburant_heure_marche').value;
+      const heureArret = document.getElementById('generator_carburant_heure_arret').value;
+      
+      const formData = {
+        generator_id: parseInt(document.getElementById('generator_carburant_groupe').value),
+        date: document.getElementById('generator_carburant_date').value,
+        quantite_ravitailler: quantite,
+        heure_marche: heureMarche,
+        heure_arret: heureArret,
+        temps_fonctionnement: calculateTempsFonctionnement(heureMarche, heureArret),
+        quantite_consommee_heure: parseFloat(document.getElementById('generator_carburant_quantite_consommee_heure').value),
+        prix_unitaire: prixUnitaire,
+        cout: quantite * prixUnitaire,
+        created_at: new Date().toISOString()
+      };
+      
+      try {
+        await db.add('generatorFuel', formData);
+        e.target.reset();
+        await loadGeneratorFuelRecords();
+        showToast('Ravitaillement enregistré avec succès', 'success');
+      } catch (error) {
+        console.error('Erreur lors de l\'enregistrement:', error);
+        showToast('Erreur lors de l\'enregistrement', 'error');
+      }
+    }
+
+    async function handleGeneratorMaintenanceSubmit(e) {
+      e.preventDefault();
+      
+      const formData = {
+        generator_id: parseInt(document.getElementById('generator_maintenance_groupe').value),
+        date: document.getElementById('generator_maintenance_date').value,
+        type: document.getElementById('generator_maintenance_type').value,
+        cout: parseFloat(document.getElementById('generator_maintenance_cout').value) || 0,
+        description: document.getElementById('generator_maintenance_description').value,
+        created_at: new Date().toISOString()
+      };
+      
+      try {
+        await db.add('generatorMaintenance', formData);
+        e.target.reset();
+        await loadGeneratorMaintenance();
+        showToast('Maintenance enregistrée avec succès', 'success');
+      } catch (error) {
+        console.error('Erreur lors de l\'enregistrement:', error);
+        showToast('Erreur lors de l\'enregistrement', 'error');
+      }
+    }
+
+    function calculateTempsFonctionnement(heureMarche, heureArret) {
+      if (!heureMarche || !heureArret) return '00:00';
+      
+      const [h1, m1] = heureMarche.split(':').map(Number);
+      const [h2, m2] = heureArret.split(':').map(Number);
+      
+      let heures = h2 - h1;
+      let minutes = m2 - m1;
+      
+      if (minutes < 0) {
+        heures--;
+        minutes += 60;
+      }
+      
+      if (heures < 0) {
+        heures += 24;
+      }
+      
+      return `${heures.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+    }
+
+    function updateTempsFonctionnement() {
+      const heureMarche = document.getElementById('generator_carburant_heure_marche')?.value;
+      const heureArret = document.getElementById('generator_carburant_heure_arret')?.value;
+      const tempsField = document.getElementById('generator_carburant_temps_fonctionnement');
+      
+      if (heureMarche && heureArret && tempsField) {
+        tempsField.value = calculateTempsFonctionnement(heureMarche, heureArret);
+      }
+    }
+
+    function calculateKilometrageParcouru() {
+      const kmAvant = parseFloat(document.getElementById('km_avant').value) || 0;
+      const kmApres = parseFloat(document.getElementById('km_apres').value) || 0;
+      const kmParcouru = document.getElementById('km_parcouru');
+      
+      if (kmParcouru) {
+        kmParcouru.value = kmApres > kmAvant ? kmApres - kmAvant : 0;
+      }
+    }
+
+    function calculateVehicleFuel() {
+      const kmDepart = parseFloat(document.getElementById('carburant_km_depart').value) || 0;
+      const kmArrivee = parseFloat(document.getElementById('carburant_km_arrivee').value) || 0;
+      const litres = parseFloat(document.getElementById('carburant_litres').value) || 0;
+      const prixUnitaire = parseFloat(document.getElementById('carburant_prix_unitaire').value) || 0;
+      
+      const kmParcouru = document.getElementById('carburant_km_parcouru');
+      const cout = document.getElementById('carburant_cout');
+      
+      if (kmParcouru) {
+        kmParcouru.value = kmArrivee > kmDepart ? kmArrivee - kmDepart : 0;
+      }
+      
+      if (cout) {
+        cout.value = (litres * prixUnitaire).toFixed(2);
+      }
+    }
+
+    function calculateBikeFuel() {
+      const kmDepart = parseFloat(document.getElementById('bike_carburant_km_depart').value) || 0;
+      const kmArrivee = parseFloat(document.getElementById('bike_carburant_km_arrivee').value) || 0;
+      const litres = parseFloat(document.getElementById('bike_carburant_litres').value) || 0;
+      const prixUnitaire = parseFloat(document.getElementById('bike_carburant_prix_unitaire').value) || 0;
+      
+      const kmParcouru = document.getElementById('bike_carburant_km_parcouru');
+      const cout = document.getElementById('bike_carburant_cout');
+      
+      if (kmParcouru) {
+        kmParcouru.value = kmArrivee > kmDepart ? kmArrivee - kmDepart : 0;
+      }
+      
+      if (cout) {
+        cout.value = (litres * prixUnitaire).toFixed(2);
+      }
+    }
+
+    function calculateGeneratorFuel() {
+      const quantite = parseFloat(document.getElementById('generator_carburant_quantite_ravitailler').value) || 0;
+      const prixUnitaire = parseFloat(document.getElementById('generator_carburant_prix_unitaire').value) || 0;
+      const cout = document.getElementById('generator_carburant_cout');
+      
+      if (cout) {
+        cout.value = (quantite * prixUnitaire).toFixed(2);
+      }
+    }
+
+    // Configuration des calculs automatiques
+    function setupAutoCalculations() {
+      const kmAvant = document.getElementById('km_avant');
+      const kmApres = document.getElementById('km_apres');
+      
+      if (kmAvant && kmApres) {
+        kmAvant.addEventListener('input', calculateKilometrageParcouru);
+        kmApres.addEventListener('input', calculateKilometrageParcouru);
+      }
+
+      // Carburant véhicules
+      const fuelFields = ['carburant_km_depart', 'carburant_km_arrivee', 'carburant_litres', 'carburant_prix_unitaire'];
+      fuelFields.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', calculateVehicleFuel);
+      });
+
+      // Carburant motos
+      const bikeFuelFields = ['bike_carburant_km_depart', 'bike_carburant_km_arrivee', 'bike_carburant_litres', 'bike_carburant_prix_unitaire'];
+      bikeFuelFields.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', calculateBikeFuel);
+      });
+
+      // Carburant groupes
+      const generatorFuelFields = ['generator_carburant_quantite_ravitailler', 'generator_carburant_prix_unitaire'];
+      generatorFuelFields.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', calculateGeneratorFuel);
+      });
+
+      // Temps de fonctionnement
+      const heureMarche = document.getElementById('generator_carburant_heure_marche');
+      const heureArret = document.getElementById('generator_carburant_heure_arret');
+      
+      if (heureMarche && heureArret) {
+        heureMarche.addEventListener('change', updateTempsFonctionnement);
+        heureArret.addEventListener('change', updateTempsFonctionnement);
+      }
+    }
+
+    // Fonctions d'export/import Excel
+    function exportToExcel() {
+      try {
+        const wb = XLSX.utils.book_new();
+
+        if (vehicles.length > 0) {
+          const vehicleData = vehicles.map(v => ({
+            'Immatriculation': v.immatriculation || '',
+            'Marque/Modèle': v.marque || '',
+            'Type': formatVehicleType(v.type),
+            'Date circulation': v.date_circulation || '',
+            'Statut': formatStatus(v.statut),
+            'Localisation': formatLocalisation(v.localisation),
+            'Facteur': v.chauffeur || '',
+            'Département': v.departement || '',
+            'Destination': v.destination || '',
+            'Motif déplacement': v.motif_deplacement || '',
+            'Km départ': v.km_avant || 0,
+            'Km arrivée': v.km_apres || 0,
+            'Km parcouru': v.km_parcouru || 0,
+            'Observations': v.observations || ''
+          }));
+          const ws = XLSX.utils.json_to_sheet(vehicleData);
+          XLSX.utils.book_append_sheet(wb, ws, "Véhicules");
+        }
+
+        if (bikes.length > 0) {
+          const bikeData = bikes.map(b => ({
+            'Immatriculation': b.immatriculation || '',
+            'Marque/Modèle': b.marque || '',
+            'Type': formatBikeType(b.type),
+            'Date circulation': b.date_circulation || '',
+            'Statut': formatStatus(b.statut),
+            'Localisation': formatLocalisation(b.localisation),
+            'Facteur': b.chauffeur || '',
+            'Observations': b.observations || ''
+          }));
+          const ws = XLSX.utils.json_to_sheet(bikeData);
+          XLSX.utils.book_append_sheet(wb, ws, "Motos");
+        }
+
+        if (generators.length > 0) {
+          const generatorData = generators.map(g => ({
+            'N° Inventaire': g.immatriculation || '',
+            'Marque/Modèle': g.marque || '',
+            'Type': formatGeneratorType(g.type),
+            'Puissance (kVA)': g.puissance || 0,
+            'Date mise service': g.date_mise_service || '',
+            'Statut': formatStatus(g.statut),
+            'Localisation': formatLocalisation(g.localisation),
+            'Observations': g.observations || ''
+          }));
+          const ws = XLSX.utils.json_to_sheet(generatorData);
+          XLSX.utils.book_append_sheet(wb, ws, "Groupes Électrogènes");
+        }
+
+        if (fuelRecords.length > 0) {
+          const fuelData = fuelRecords.map(f => ({
+            'Véhicule': getVehicleImmat(f.vehicle_id),
+            'Date': f.date || '',
+            'Km départ': f.km_depart || 0,
+            'Km arrivée': f.km_arrivee || 0,
+            'Km parcouru': f.km_parcouru || 0,
+            'Type': f.type || '',
+            'Quantité (L)': f.litres || 0,
+            'Consommation 100km': f.consommation_100km || 0,
+            'Prix unitaire': f.prix_unitaire || 0,
+            'Coût total': f.cout || 0
+          }));
+          const ws = XLSX.utils.json_to_sheet(fuelData);
+          XLSX.utils.book_append_sheet(wb, ws, "Carburant Véhicules");
+        }
+
+        if (bikeFuelRecords.length > 0) {
+          const fuelData = bikeFuelRecords.map(f => ({
+            'Moto': getBikeImmat(f.bike_id),
+            'Date': f.date || '',
+            'Km départ': f.km_depart || 0,
+            'Km arrivée': f.km_arrivee || 0,
+            'Km parcouru': f.km_parcouru || 0,
+            'Type': f.type || '',
+            'Quantité (L)': f.litres || 0,
+            'Consommation 100km': f.consommation_100km || 0,
+            'Prix unitaire': f.prix_unitaire || 0,
+            'Coût total': f.cout || 0
+          }));
+          const ws = XLSX.utils.json_to_sheet(fuelData);
+          XLSX.utils.book_append_sheet(wb, ws, "Carburant Motos");
+        }
+
+        if (generatorFuelRecords.length > 0) {
+          const fuelData = generatorFuelRecords.map(f => ({
+            'Groupe': getGeneratorImmat(f.generator_id),
+            'Date': f.date || '',
+            'Quantité ravitaillée (L)': f.quantite_ravitailler || 0,
+            'Heure marche': f.heure_marche || '',
+            'Heure arrêt': f.heure_arret || '',
+            'Temps fonctionnement': f.temps_fonctionnement || '',
+            'Consommation/h (L/h)': f.quantite_consommee_heure || 0,
+            'Prix unitaire': f.prix_unitaire || 0,
+            'Coût total': f.cout || 0
+          }));
+          const ws = XLSX.utils.json_to_sheet(fuelData);
+          XLSX.utils.book_append_sheet(wb, ws, "Carburant Groupes");
+        }
+
+        const date = new Date().toISOString().slice(0,10);
+        XLSX.writeFile(wb, `gestion_flotte_${date}.xlsx`);
+        showToast('Export Excel réussi', 'success');
+      } catch (error) {
+        console.error('Erreur lors de l\'export Excel:', error);
+        showToast('Erreur lors de l\'export Excel', 'error');
+      }
+    }
+
+    function importFromExcel() {
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.accept = '.xlsx, .xls';
+      
+      input.onchange = async (e) => {
+        const file = e.target.files[0];
+        const reader = new FileReader();
+        
+        reader.onload = async (e) => {
+          try {
+            const data = new Uint8Array(e.target.result);
+            const workbook = XLSX.read(data, { type: 'array' });
+            
+            // Importer les données selon les onglets
+            if (workbook.SheetNames.includes('Véhicules')) {
+              const sheet = workbook.Sheets['Véhicules'];
+              const vehicles = XLSX.utils.sheet_to_json(sheet);
+              for (const vehicle of vehicles) {
+                await db.add('vehicles', {
+                  immatriculation: vehicle['Immatriculation'],
+                  marque: vehicle['Marque/Modèle'],
+                  type: vehicle['Type'],
+                  date_circulation: vehicle['Date circulation'],
+                  statut: vehicle['Statut'],
+                  localisation: vehicle['Localisation'],
+                  chauffeur: vehicle['Facteur'],
+                  departement: vehicle['Département'],
+                  destination: vehicle['Destination'],
+                  motif_deplacement: vehicle['Motif déplacement'],
+                  km_avant: vehicle['Km départ'],
+                  km_apres: vehicle['Km arrivée'],
+                  km_parcouru: vehicle['Km parcouru'],
+                  observations: vehicle['Observations'],
+                  created_at: new Date().toISOString()
+                });
+              }
+            }
+            
+            await loadAllData();
+            showToast('Import réussi', 'success');
+          } catch (error) {
+            console.error('Erreur lors de l\'import:', error);
+            showToast('Erreur lors de l\'import', 'error');
+          }
+        };
+        
+        reader.readAsArrayBuffer(file);
+      };
+      
+      input.click();
+    }
+
+    // Fonctions d'affichage des notifications
+    function showToast(message, type = 'info') {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      
+      toast.textContent = message;
+      toast.className = `toast show ${type}`;
+      
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Configuration des onglets
+    function setupTabs() {
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+          
+          tab.classList.add('active');
+          const tabId = tab.getAttribute('data-tab') + '-tab';
+          const targetTab = document.getElementById(tabId);
+          if (targetTab) {
+            targetTab.classList.add('active');
+          }
+        });
+      });
+    }
+
+    // Configuration du thème
+    function setupTheme() {
+      const toggleTheme = document.getElementById('toggle-theme');
+      if (!toggleTheme) return;
+
+      const savedTheme = localStorage.getItem('fleet_theme') || '';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      toggleTheme.innerHTML = savedTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+
+      toggleTheme.addEventListener('click', function() {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? '' : 'dark';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        this.innerHTML = newTheme === 'dark' ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+        localStorage.setItem('fleet_theme', newTheme);
+      });
+    }
+
+    // Configuration des modales
+    function setupModals() {
+      document.querySelectorAll('.close-modal').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.closest('.modal')?.classList.remove('show');
+        });
+      });
+
+      document.querySelectorAll('.modal').forEach(modal => {
+        modal.addEventListener('click', function(e) {
+          if (e.target === this) {
+            this.classList.remove('show');
+          }
+        });
+      });
+    }
+
+    // Configuration de la recherche
+    function setupSearch() {
+      const searchVehicle = document.getElementById('search-vehicule');
+      if (searchVehicle) {
+        searchVehicle.addEventListener('input', function() {
+          const term = this.value.toLowerCase();
+          document.querySelectorAll('#vehicules-table tbody tr').forEach(row => {
+            const text = row.textContent.toLowerCase();
+            row.style.display = text.includes(term) ? '' : 'none';
+          });
+        });
+      }
+
+      const searchBike = document.getElementById('search-bike');
+      if (searchBike) {
+        searchBike.addEventListener('input', function() {
+          const term = this.value.toLowerCase();
+          document.querySelectorAll('#bikes-table tbody tr').forEach(row => {
+            const text = row.textContent.toLowerCase();
+            row.style.display = text.includes(term) ? '' : 'none';
+          });
+        });
+      }
+
+      const searchGenerator = document.getElementById('search-generator');
+      if (searchGenerator) {
+        searchGenerator.addEventListener('input', function() {
+          const term = this.value.toLowerCase();
+          document.querySelectorAll('#generators-table tbody tr').forEach(row => {
+            const text = row.textContent.toLowerCase();
+            row.style.display = text.includes(term) ? '' : 'none';
+          });
+        });
+      }
+    }
+
+    // Configuration des filtres
+    function setupFilters() {
+      const filterType = document.getElementById('filter-type');
+      if (filterType) {
+        filterType.addEventListener('change', renderHistory);
+      }
+
+      const bikeFilter = document.getElementById('bike-filter-type');
+      if (bikeFilter) {
+        bikeFilter.addEventListener('change', renderBikeHistory);
+      }
+
+      const generatorFilter = document.getElementById('generator-filter-type');
+      if (generatorFilter) {
+        generatorFilter.addEventListener('change', renderGeneratorHistory);
+      }
+    }
+
+    // Configuration des formulaires
+    function setupForms() {
+      const vehicleForm = document.getElementById('vehicule-form');
+      if (vehicleForm) {
+        vehicleForm.addEventListener('submit', handleVehicleSubmit);
+      }
+
+      const fuelForm = document.getElementById('carburant-form');
+      if (fuelForm) {
+        fuelForm.addEventListener('submit', handleFuelSubmit);
+      }
+
+      const vehicleMaintenanceForm = document.getElementById('vehicle-maintenance-form');
+      if (vehicleMaintenanceForm) {
+        vehicleMaintenanceForm.addEventListener('submit', handleVehicleMaintenanceSubmit);
+      }
+
+      const bikeForm = document.getElementById('bike-form');
+      if (bikeForm) {
+        bikeForm.addEventListener('submit', handleBikeSubmit);
+      }
+
+      const bikeFuelForm = document.getElementById('bike-carburant-form');
+      if (bikeFuelForm) {
+        bikeFuelForm.addEventListener('submit', handleBikeFuelSubmit);
+      }
+
+      const bikeMaintenanceForm = document.getElementById('bike-maintenance-form');
+      if (bikeMaintenanceForm) {
+        bikeMaintenanceForm.addEventListener('submit', handleBikeMaintenanceSubmit);
+      }
+
+      const generatorForm = document.getElementById('generator-form');
+      if (generatorForm) {
+        generatorForm.addEventListener('submit', handleGeneratorSubmit);
+      }
+
+      const generatorFuelForm = document.getElementById('generator-carburant-form');
+      if (generatorFuelForm) {
+        generatorFuelForm.addEventListener('submit', handleGeneratorFuelSubmit);
+      }
+
+      const generatorMaintenanceForm = document.getElementById('generator-maintenance-form');
+      if (generatorMaintenanceForm) {
+        generatorMaintenanceForm.addEventListener('submit', handleGeneratorMaintenanceSubmit);
+      }
+
+      // Boutons d'annulation
+      document.getElementById('clear-form')?.addEventListener('click', () => {
+        document.getElementById('vehicule-form')?.reset();
+        document.getElementById('vehicule-form')?.removeAttribute('data-edit-id');
+      });
+
+      document.getElementById('cancel-edit')?.addEventListener('click', () => {
+        document.getElementById('vehicule-form')?.reset();
+        document.getElementById('vehicule-form')?.removeAttribute('data-edit-id');
+      });
+
+      document.getElementById('clear-bike-form')?.addEventListener('click', () => {
+        document.getElementById('bike-form')?.reset();
+        document.getElementById('bike-form')?.removeAttribute('data-edit-id');
+      });
+
+      document.getElementById('cancel-bike-edit')?.addEventListener('click', () => {
+        document.getElementById('bike-form')?.reset();
+        document.getElementById('bike-form')?.removeAttribute('data-edit-id');
+      });
+
+      document.getElementById('clear-generator-form')?.addEventListener('click', () => {
+        document.getElementById('generator-form')?.reset();
+        document.getElementById('generator-form')?.removeAttribute('data-edit-id');
+      });
+
+      document.getElementById('cancel-generator-edit')?.addEventListener('click', () => {
+        document.getElementById('generator-form')?.reset();
+        document.getElementById('generator-form')?.removeAttribute('data-edit-id');
+      });
+    }
+
+    // Initialisation de l'application
+    async function initApp() {
+      setupTabs();
+      setupTheme();
+      setupModals();
+      setupSearch();
+      setupFilters();
+      setupForms();
+      setupAutoCalculations();
+
+      const exportBtn = document.getElementById('export-excel');
+      if (exportBtn) {
+        exportBtn.addEventListener('click', exportToExcel);
+      }
+
+      const importBtn = document.getElementById('import-excel');
+      if (importBtn) {
+        importBtn.addEventListener('click', importFromExcel);
+      }
+
+      await initDatabase();
+    }
+
+    // Vérifier l'authentification au chargement
+    checkAuth();
+  </script>
+</body>
+</html>
